@@ -25,3 +25,15 @@ variable "create_oidc_provider" {
   type        = bool
   default     = true
 }
+
+variable "github_owner_id" {
+  description = "Numeric GitHub owner ID. Set (with github_repo_id) when the repo uses immutable OIDC subjects: gh api repos/OWNER/REPO/actions/oidc/customization/sub"
+  type        = string
+  default     = "365647496"
+}
+
+variable "github_repo_id" {
+  description = "Numeric GitHub repository ID (see github_owner_id)."
+  type        = string
+  default     = "1485981311"
+}

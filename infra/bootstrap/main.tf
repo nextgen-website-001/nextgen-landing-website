@@ -29,7 +29,8 @@ data "aws_caller_identity" "current" {}
 locals {
   account_id   = data.aws_caller_identity.current.account_id
   state_bucket = "${var.project}-tfstate-${local.account_id}"
-  repo         = "${var.github_owner}/${var.github_repo}"
+  # GitHub OIDC "sub" prefix. Repos with immutable subjects use owner@id/repo@id.
+  repo = var.github_owner_id != "" && var.github_repo_id != "" ? "${var.github_owner}@${var.github_owner_id}/${var.github_repo}@${var.github_repo_id}" : "${var.github_owner}/${var.github_repo}"
 }
 
 # ---------------------------------------------------------------- state bucket
