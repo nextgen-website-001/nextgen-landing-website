@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos · NextGen Institute</title>
+<meta name="description" content="Free DevOps and Cloud videos from NextGen Institute: Kubernetes, Terraform, AWS, CI/CD and student stories.">
+<meta name="theme-color" content="#F7FAF9">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NextGen Institute">
+<meta property="og:title" content="Videos · NextGen Institute">
+<meta property="og:description" content="Free DevOps and Cloud videos from NextGen Institute: Kubernetes, Terraform, AWS, CI/CD and student stories.">
+<meta property="og:image" content="__SITE_URL__/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="__SITE_URL__/videos.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+<script type="module" src="/js/videos.js"></script>
+</head>
+<body class="gate">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="container nav__in">
+    <a class="logo" href="/"><span class="logo__mark" aria-hidden="true">N</span><span class="logo__text">NextGen<span> Institute</span></span></a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Primary">
+      <a href="/#program">Program</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#curriculum">Curriculum</a>
+      <a href="/videos.html" aria-current="page">Videos</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn btn--primary nav__cta-mobile" data-wa="community" href="/#community" target="_blank" rel="noopener">Join WhatsApp</a>
+    </nav>
+    <a class="btn btn--primary btn--sm nav__cta" data-wa="community" href="/#community" target="_blank" rel="noopener">Join WhatsApp</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="container">
+      <p class="eyebrow">Video library</p>
+      <h1>Learn something today, free</h1>
+      <p>Short lessons, full classes and student stories. Filter by topic to find what you need.</p>
+    </div>
+  </section>
+  <section class="section section--flush" aria-label="Videos">
+    <div class="container">
+      <div class="tabs" id="tabs" role="group" aria-label="Filter videos by category"></div>
+      <div class="vgrid" id="vgrid" aria-live="polite"></div>
+      <p class="empty" id="vempty" hidden>No videos here yet. Check back soon.</p>
+      <div id="playlist" hidden>
+        <h2 class="shots__title shots__title--ink">Full playlist</h2>
+        <figure class="frame frame--light"><div class="chrome chrome--light"><i></i><i></i><i></i><span>youtube playlist</span></div><div class="yt" id="playlist-embed"></div></figure>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer__in">
+    <div class="footer__brand">
+      <a class="logo" href="/"><span class="logo__mark" aria-hidden="true">N</span><span class="logo__text">NextGen<span> Institute</span></span></a>
+      <p>Live DevOps and Cloud training, taught by a working engineer.</p>
+      <div class="socials" id="footer-social"></div>
+    </div>
+    <nav class="footer__links" aria-label="Footer">
+      <div><h2>Program</h2><a href="/#program">Why NextGen</a><a href="/#curriculum">Curriculum</a><a href="/#batch">Batch details</a></div>
+      <div><h2>Explore</h2><a href="/#projects">Project</a><a href="/videos.html">Videos</a><a href="/#faq">FAQ</a></div>
+      <div><h2>Contact</h2><a data-wa="chat" href="/#community" target="_blank" rel="noopener">WhatsApp</a><a href="/privacy.html">Privacy</a></div>
+    </nav>
+  </div>
+  <div class="container footer__base"><p>© <span data-year></span> NextGen Institute. All rights reserved.</p></div>
+</footer>
+<a class="wa-float" data-wa="chat" href="/#community" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="i" data-icon="message-circle"></span></a>
+</body>
+</html>

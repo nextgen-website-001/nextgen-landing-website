@@ -1,0 +1,89 @@
+name: site
+
+# Deploys site/ to S3 on every push to main. content/* and media/* are
+# admin-managed and are never uploaded, overwritten or deleted by this workflow.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "seed/**"
+      - "scripts/**"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: site-prod
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-south-1
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.10"
+          terraform_wrapper: false
+
+      - name: Read infra outputs
+        working-directory: infra/envs/prod
+        run: |
+          cat > backend.hcl <<EOT
+          bucket       = "${{ vars.TF_STATE_BUCKET }}"
+          key          = "prod/terraform.tfstate"
+          region       = "${{ env.AWS_REGION }}"
+          use_lockfile = true
+          encrypt      = true
+          EOT
+          terraform init -input=false -backend-config=backend.hcl >/dev/null
+          echo "BUCKET=$(terraform output -raw site_bucket)" >> "$GITHUB_ENV"
+          echo "DIST_ID=$(terraform output -raw distribution_id)" >> "$GITHUB_ENV"
+          echo "SITE_URL=$(terraform output -raw site_url)" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: scripts/build-site.sh "$SITE_URL"
+
+      - name: Upload assets (CSS/JS/images)
+        # Browsers: 1 hour. CloudFront: 1 day (s-maxage), refreshed by the invalidation below.
+        run: |
+          aws s3 sync dist/ "s3://$BUCKET/" \
+            --exclude "content/*" --exclude "media/*" --exclude "*.html" \
+            --cache-control "public, max-age=3600, s-maxage=86400"
+
+      - name: Upload HTML
+        run: |
+          aws s3 sync dist/ "s3://$BUCKET/" \
+            --exclude "*" --include "*.html" \
+            --cache-control "public, max-age=300" --content-type "text/html; charset=utf-8"
+
+      - name: Remove deleted files (never content/ or media/)
+        run: |
+          aws s3 sync dist/ "s3://$BUCKET/" --delete \
+            --exclude "content/*" --exclude "media/*" \
+            --cache-control "public, max-age=3600, s-maxage=86400"
+
+      - name: Seed content.json (first deploy only)
+        run: scripts/seed-content.sh "$BUCKET" "$DIST_ID"
+
+      - name: Invalidate CloudFront
+        run: |
+          # Wildcards are only allowed at the end of a path, so list HTML files explicitly.
+          PATHS=$(cd dist && find . -name '*.html' | sed 's|^\.||' | tr '\n' ' ')
+          aws cloudfront create-invalidation --distribution-id "$DIST_ID" \
+            --paths "/" "/admin/" $PATHS "/css/*" "/js/*" "/img/*" "/robots.txt" "/sitemap.xml" \
+            --query 'Invalidation.Id' --output text
+          echo "Deployed to $SITE_URL" >> "$GITHUB_STEP_SUMMARY"

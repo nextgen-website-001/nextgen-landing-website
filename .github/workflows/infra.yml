@@ -1,0 +1,115 @@
+name: infra
+
+# Pull requests: fmt + validate + plan (read-only role).
+# Apply: manual dispatch only, gated by the "production" environment.
+on:
+  pull_request:
+    paths:
+      - "infra/**"
+      - "lambda/**"
+      - ".github/workflows/infra.yml"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "plan or apply"
+        type: choice
+        options: [plan, apply]
+        default: plan
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: infra-prod
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+  AWS_REGION: ap-south-1
+  WORKDIR: infra/envs/prod
+
+jobs:
+  plan:
+    if: github.event_name == 'pull_request' || inputs.action == 'plan'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.WORKDIR }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.10"
+
+      - name: terraform fmt
+        run: terraform fmt -check -recursive ../..
+
+      - name: Module tests (offline, mocked provider)
+        working-directory: infra/modules/static-site
+        run: terraform init -backend=false && terraform test
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Write backend config
+        run: |
+          cat > backend.hcl <<EOT
+          bucket       = "${{ vars.TF_STATE_BUCKET }}"
+          key          = "prod/terraform.tfstate"
+          region       = "${{ env.AWS_REGION }}"
+          use_lockfile = true
+          encrypt      = true
+          EOT
+
+      - run: terraform init -backend-config=backend.hcl
+      - run: terraform validate
+      - name: terraform plan
+        id: plan
+        run: |
+          terraform plan -no-color -out=tfplan | tee plan.txt
+          {
+            echo '### Terraform plan (prod)'
+            echo '```'
+            tail -c 60000 plan.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  apply:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'apply' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: ${{ env.WORKDIR }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.10"
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Write backend config
+        run: |
+          cat > backend.hcl <<EOT
+          bucket       = "${{ vars.TF_STATE_BUCKET }}"
+          key          = "prod/terraform.tfstate"
+          region       = "${{ env.AWS_REGION }}"
+          use_lockfile = true
+          encrypt      = true
+          EOT
+
+      - run: terraform init -backend-config=backend.hcl
+      - run: terraform apply -auto-approve
+      - name: Outputs
+        run: terraform output -no-color >> "$GITHUB_STEP_SUMMARY"

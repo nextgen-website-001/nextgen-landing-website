@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NextGen Institute · Palette review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* Palette A: the brief's palette (with the proposed contrast fixes as separate tokens) */
+  .pal-a {
+    --bg: #F7FAF9; --surface: #FFFFFF; --surface-alt: #EEF6F4;
+    --ink: #0E1B2B; --ink-muted: #4A5B6E; --border: #DDE7E4;
+    --brand: #0FB59A; --brand-strong: #0A8F7A; --accent: #5B6CFF; --warm: #FFB547;
+    --deep: #0B1726;
+    --gradient-brand: linear-gradient(135deg, #0FB59A 0%, #22C7D8 50%, #5B6CFF 100%);
+    /* proposed additions for AA body-size text */
+    --brand-text: #087A68; --accent-text: #4A5AF0;
+  }
+  /* Palette B: alternative, "Cobalt & Mint": calmer, more product/SaaS feel */
+  .pal-b {
+    --bg: #F7F8FC; --surface: #FFFFFF; --surface-alt: #EEF1FA;
+    --ink: #0F172A; --ink-muted: #475569; --border: #DFE3EE;
+    --brand: #2F5BEA; --brand-strong: #2148C9; --accent: #12B886; --warm: #F59F00;
+    --deep: #0A1022;
+    --gradient-brand: linear-gradient(135deg, #2F5BEA 0%, #6A5BFF 50%, #12B886 100%);
+    --brand-text: #2148C9; --accent-text: #0B7A59;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Inter, system-ui, sans-serif; background: #F3F5F7; color: #0E1B2B; line-height: 1.6; }
+  h1, h2, h3 { font-family: "Plus Jakarta Sans", sans-serif; letter-spacing: -0.02em; line-height: 1.1; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 48px 24px 96px; }
+  header.top h1 { font-size: clamp(28px, 4vw, 40px); }
+  header.top p { color: #4A5B6E; max-width: 65ch; margin-top: 8px; }
+  .grid2 { display: grid; gap: 24px; margin-top: 32px; grid-template-columns: 1fr; }
+  @media (min-width: 1000px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+
+  .pal { background: var(--bg); color: var(--ink); border: 1px solid var(--border); border-radius: 24px; padding: 32px; }
+  .pal h2 { font-size: 26px; }
+  .pal .sub { color: var(--ink-muted); font-size: 15px; margin-top: 4px; }
+  .tag { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--accent-text); background: color-mix(in srgb, var(--accent) 10%, transparent); padding: 4px 10px; border-radius: 999px; display: inline-block; margin-bottom: 12px; }
+
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; margin-top: 24px; }
+  .chip { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface); }
+  .chip i { display: block; height: 64px; }
+  .chip div { padding: 8px 10px; font-size: 12px; }
+  .chip b { display: block; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 11px; }
+  .chip span { color: var(--ink-muted); font-family: "JetBrains Mono", monospace; font-size: 11px; }
+
+  /* mini preview */
+  .preview { margin-top: 28px; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  .pv-hero { padding: 28px; position: relative; overflow: hidden; }
+  .pv-hero::before { content: ""; position: absolute; inset: -40%; background:
+      radial-gradient(closest-side at 25% 30%, color-mix(in srgb, var(--brand) 18%, transparent), transparent),
+      radial-gradient(closest-side at 80% 60%, color-mix(in srgb, var(--accent) 14%, transparent), transparent); pointer-events: none; }
+  .pv-hero > * { position: relative; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 500; background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warm); }
+  .pv-hero h3 { font-size: clamp(26px, 3vw, 34px); font-weight: 800; margin: 14px 0 8px; }
+  .grad { background: var(--gradient-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pv-hero p { color: var(--ink-muted); font-size: 16px; max-width: 46ch; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .btn { font: 600 16px Inter, sans-serif; padding: 12px 20px; border-radius: 12px; border: 1px solid transparent; cursor: pointer; }
+  .btn-a { background: var(--brand); color: var(--ink); }
+  .btn-b { background: var(--brand-strong); color: #fff; }
+  .btn-o { background: transparent; border-color: var(--border); color: var(--ink); }
+  .pv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--border); }
+  .pv-card { padding: 20px 28px; background: var(--surface-alt); }
+  .pv-card + .pv-card { border-left: 1px solid var(--border); }
+  .pv-card h4 { font: 700 16px "Plus Jakarta Sans", sans-serif; }
+  .pv-card p { font-size: 14px; color: var(--ink-muted); }
+  .pv-card a { color: var(--accent-text); font-weight: 600; font-size: 14px; }
+  .pv-card .bt { color: var(--brand-text); font-weight: 600; font-size: 14px; }
+  .pv-deep { background: var(--deep); color: #E6EEF5; padding: 22px 28px; font-family: "JetBrains Mono", monospace; font-size: 13px; position: relative; overflow: hidden; }
+  .pv-deep::before { content: ""; position: absolute; inset: 0; background: radial-gradient(600px 200px at 10% 0%, color-mix(in srgb, var(--brand) 25%, transparent), transparent 70%), radial-gradient(500px 200px at 100% 100%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); }
+  .pv-deep > * { position: relative; }
+  .ok { color: var(--brand); }
+  .pv-deep .muted { color: #8FA3B8; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 13px; background: var(--surface); border-radius: 16px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  th { font-weight: 600; color: var(--ink-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  td.r { font-family: "JetBrains Mono", monospace; }
+  .pass { color: #0B7A3E; font-weight: 600; } .warn { color: #A15C00; font-weight: 600; } .fail { color: #C0262D; font-weight: 600; }
+  .sample { padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+
+  .notes { margin-top: 32px; background: #fff; border: 1px solid #DDE7E4; border-radius: 20px; padding: 28px; }
+  .notes h2 { font-size: 22px; margin-bottom: 12px; }
+  .notes li { margin: 8px 0 8px 20px; max-width: 80ch; }
+  code { font-family: "JetBrains Mono", monospace; font-size: .9em; background: #EEF6F4; padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Palette review: NextGen Institute</h1>
+    <p>Palette A is the one from the brief. Palette B is an alternative with a different feel. Each has a small preview and a live WCAG contrast check (computed in your browser from the values below).</p>
+  </header>
+
+  <div class="grid2">
+    <section class="pal pal-a" data-pal>
+      <span class="tag">Palette A · from brief</span>
+      <h2>Fresh Teal + Indigo</h2>
+      <p class="sub">Airy, mint-tinted, energetic. Distinctive for an edtech brand.</p>
+      <div class="sw" data-swatches></div>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-hero">
+          <span class="pill"><span class="dot"></span>Next batch starts 12 Jan</span>
+          <h3>Ship like a <span class="grad">real DevOps</span> engineer</h3>
+          <p>Live classes, a production simulation project and honest mentorship.</p>
+          <div class="btns">
+            <button class="btn btn-a">Ink on brand</button>
+            <button class="btn btn-b">White on brand-strong</button>
+            <button class="btn btn-o">Outline</button>
+          </div>
+        </div>
+        <div class="pv-row">
+          <div class="pv-card"><h4>Card on surface-alt</h4><p>Muted body copy reads comfortably.</p><a href="#">Accent link →</a></div>
+          <div class="pv-card"><h4>Brand text</h4><p>Use for small highlighted labels.</p><span class="bt">Brand-text label</span></div>
+        </div>
+        <div class="pv-deep"><div><span class="ok">✓</span> build · <span class="ok">✓</span> test · <span class="ok">✓</span> deploy <span class="muted">· 2m 14s</span></div><div class="muted">pod/api-7f9c  Running  3/3</div></div>
+      </div>
+      <table data-contrast><thead><tr><th>Pair</th><th>Sample</th><th>Ratio</th><th>Result</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section class="pal pal-b" data-pal>
+      <span class="tag">Palette B · alternative</span>
+      <h2>Cobalt + Mint</h2>
+      <p class="sub">Cooler and more "product company" (think infra/SaaS tools). Mint becomes the success/accent color.</p>
+      <div class="sw" data-swatches></div>
+      <div class="preview" aria-hidden="true">
+        <div class="pv-hero">
+          <span class="pill"><span class="dot"></span>Next batch starts 12 Jan</span>
+          <h3>Ship like a <span class="grad">real DevOps</span> engineer</h3>
+          <p>Live classes, a production simulation project and honest mentorship.</p>
+          <div class="btns">
+            <button class="btn btn-b" style="background:var(--brand)">White on brand</button>
+            <button class="btn btn-b">White on brand-strong</button>
+            <button class="btn btn-o">Outline</button>
+          </div>
+        </div>
+        <div class="pv-row">
+          <div class="pv-card"><h4>Card on surface-alt</h4><p>Muted body copy reads comfortably.</p><a href="#">Accent link →</a></div>
+          <div class="pv-card"><h4>Brand text</h4><p>Use for small highlighted labels.</p><span class="bt">Brand-text label</span></div>
+        </div>
+        <div class="pv-deep"><div><span class="ok" style="color:var(--accent)">✓</span> build · <span class="ok" style="color:var(--accent)">✓</span> test · <span class="ok" style="color:var(--accent)">✓</span> deploy <span class="muted">· 2m 14s</span></div><div class="muted">pod/api-7f9c  Running  3/3</div></div>
+      </div>
+      <table data-contrast><thead><tr><th>Pair</th><th>Sample</th><th>Ratio</th><th>Result</th></tr></thead><tbody></tbody></table>
+    </section>
+  </div>
+
+  <section class="notes">
+    <h2>Contrast findings for Palette A (please confirm)</h2>
+    <ul>
+      <li><b>White on <code>--brand</code> #0FB59A is about 2.6:1.</b> That fails AA even for large bold text (needs 3:1). Proposal: primary buttons use <b>ink text on brand</b> (about 6.7:1, still bright and fresh), or white on <code>--brand-strong</code>.</li>
+      <li><b><code>--brand-strong</code> #0A8F7A on the light background is about 3.8:1.</b> Fine for buttons and large text, but below 4.5:1 for small text. Proposal: add <code>--brand-text: #087A68</code> (about 5:1) for small teal text and labels.</li>
+      <li><b><code>--accent</code> #5B6CFF on white is about 4.2:1</b>, just under AA for body-size links. Proposal: add <code>--accent-text: #4A5AF0</code> (about 5.2:1) for links. Chips and icons keep #5B6CFF.</li>
+      <li>All your original hex values stay as they are. The two extra tokens are used only where small text needs them.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+  const TOKENS = ["--bg","--surface","--surface-alt","--ink","--ink-muted","--border","--brand","--brand-strong","--brand-text","--accent","--accent-text","--warm","--deep"];
+  const PAIRS = [
+    ["--ink","--bg","Body text"],["--ink-muted","--bg","Muted text"],["--ink-muted","--surface-alt","Muted on alt"],
+    ["--ink","--brand","Ink on brand (button)"],["#FFFFFF","--brand","White on brand"],["#FFFFFF","--brand-strong","White on brand-strong"],
+    ["--brand-strong","--bg","Brand-strong text"],["--brand-text","--bg","Brand-text (small)"],
+    ["--accent","--surface","Accent link"],["--accent-text","--surface","Accent-text link"],["#E6EEF5","--deep","Light on deep"]
+  ];
+  const lum = hex => { const n = hex.replace("#",""); return [0,2,4].map(i => parseInt(n.substr(i,2),16)/255).map(c => c <= .03928 ? c/12.92 : ((c+.055)/1.055)**2.4).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0); };
+  const ratio = (a,b) => { const [x,y] = [lum(a),lum(b)].sort((m,n)=>n-m); return (x+.05)/(y+.05); };
+  document.querySelectorAll("[data-pal]").forEach(pal => {
+    const cs = getComputedStyle(pal);
+    const val = t => t.startsWith("#") ? t : cs.getPropertyValue(t).trim();
+    pal.querySelector("[data-swatches]").innerHTML = TOKENS.map(t => `<div class="chip"><i style="background:${val(t)}"></i><div><b>${t}</b><span>${val(t)}</span></div></div>`).join("");
+    pal.querySelector("[data-contrast] tbody").innerHTML = PAIRS.map(([fg,bg,label]) => {
+      const r = ratio(val(fg), val(bg));
+      const cls = r >= 4.5 ? "pass" : r >= 3 ? "warn" : "fail";
+      const txt = r >= 4.5 ? "AA" : r >= 3 ? "Large only" : "Fail";
+      return `<tr><td>${label}</td><td><span class="sample" style="color:${val(fg)};background:${val(bg)}">Aa</span></td><td class="r">${r.toFixed(2)}</td><td class="${cls}">${txt}</td></tr>`;
+    }).join("");
+  });
+</script>
+</body>
+</html>

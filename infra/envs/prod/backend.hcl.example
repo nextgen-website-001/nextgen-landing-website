@@ -1,0 +1,7 @@
+# Copy to backend.hcl (git-ignored) after running infra/bootstrap; or paste the
+# bootstrap "backend_hcl" output. CI writes this file from repo variables.
+bucket       = "nextgen-tfstate-<ACCOUNT_ID>"
+key          = "prod/terraform.tfstate"
+region       = "ap-south-1"
+use_lockfile = true
+encrypt      = true

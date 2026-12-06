@@ -1,0 +1,13 @@
+node_modules/
+.terraform/
+*.tfstate*
+*.zip
+.DS_Store
+site/content/
+.screenshots/
+
+# terraform
+backend.hcl
+.terraform.lock.hcl.bak
+infra/bootstrap/terraform.tfstate*
+dist/

@@ -1,0 +1,135 @@
+{
+  "_demo": "DEMO CONTENT: every name, date, number and link in this file is placeholder data for testing. Replace it from the admin panel before going live.",
+  "site": {
+    "brandName": "NextGen Institute",
+    "tagline": "Live DevOps and Cloud training, taught by a working engineer.",
+    "whatsappCommunityUrl": "https://chat.whatsapp.com/REPLACE_ME",
+    "whatsappChatUrl": "https://wa.me/910000000000?text=Hi%2C%20I%27d%20like%20to%20know%20about%20the%20next%20DevOps%20batch",
+    "social": {
+      "youtube": "https://www.youtube.com/@REPLACE_ME",
+      "linkedin": "https://www.linkedin.com/in/REPLACE_ME",
+      "instagram": "https://www.instagram.com/REPLACE_ME"
+    }
+  },
+  "announcement": {
+    "enabled": true,
+    "text": "New weekend batch starts 11 Jan 2027 · Sat & Sun, 7:00 to 9:30 PM IST"
+  },
+  "hero": {
+    "headline": "Learn DevOps the way *production* actually works",
+    "subheadline": "A live, cohort-based program where you build, break and fix a real cloud platform: CI/CD, Docker, Kubernetes, Terraform and AWS, mentored by an engineer who runs these systems at work.",
+    "trainerImage": "https://placehold.co/640x800/0B1726/FFFFFF/png?text=Trainer+Photo"
+  },
+  "stats": [
+    { "id": "2f6c1e0a-8a1b-4c55-9d1e-1a2b3c4d5e01", "label": "Hours of live classes", "value": "120+", "visible": true, "order": 1 },
+    { "id": "2f6c1e0a-8a1b-4c55-9d1e-1a2b3c4d5e02", "label": "Hands-on labs", "value": "45", "visible": true, "order": 2 },
+    { "id": "2f6c1e0a-8a1b-4c55-9d1e-1a2b3c4d5e03", "label": "Weeks, start to finish", "value": "16", "visible": true, "order": 3 },
+    { "id": "2f6c1e0a-8a1b-4c55-9d1e-1a2b3c4d5e04", "label": "Students per batch, max", "value": "30", "visible": true, "order": 4 }
+  ],
+  "comparison": {
+    "problems": [
+      { "id": "c0a1b2c3-0001-4000-8000-000000000001", "text": "Recorded videos you watch at 2x and forget a week later" },
+      { "id": "c0a1b2c3-0001-4000-8000-000000000002", "text": "Toy 'hello world' demos that never touch a real cloud account" },
+      { "id": "c0a1b2c3-0001-4000-8000-000000000003", "text": "Tools taught one by one, with no idea how they fit together" },
+      { "id": "c0a1b2c3-0001-4000-8000-000000000004", "text": "Doubts sit in a comment section for days" },
+      { "id": "c0a1b2c3-0001-4000-8000-000000000005", "text": "A certificate, but nothing to show in an interview" }
+    ],
+    "solutions": [
+      { "id": "c0a1b2c3-0002-4000-8000-000000000001", "text": "Live classes with recordings, so you can ask while you learn" },
+      { "id": "c0a1b2c3-0002-4000-8000-000000000002", "text": "Every lab runs on real AWS and Azure resources, with cost guardrails" },
+      { "id": "c0a1b2c3-0002-4000-8000-000000000003", "text": "One production simulation project that connects every tool" },
+      { "id": "c0a1b2c3-0002-4000-8000-000000000004", "text": "Doubt sessions every week and an active community" },
+      { "id": "c0a1b2c3-0002-4000-8000-000000000005", "text": "A GitHub portfolio and an architecture you can explain end to end" }
+    ]
+  },
+  "features": [
+    { "id": "f1e2d3c4-0000-4000-8000-000000000001", "icon": "server", "title": "A production simulation, not a toy app", "text": "You run a multi-service app the way a real team does: environments, pipelines, monitoring, on-call style incidents and postmortems.", "visible": true, "order": 1 },
+    { "id": "f1e2d3c4-0000-4000-8000-000000000002", "icon": "users", "title": "Small live batches", "text": "Capped batch size so every student gets questions answered in class.", "visible": true, "order": 2 },
+    { "id": "f1e2d3c4-0000-4000-8000-000000000003", "icon": "briefcase", "title": "Taught by a working engineer", "text": "Lessons come from systems in production today, not from a slide deck written years ago.", "visible": true, "order": 3 },
+    { "id": "f1e2d3c4-0000-4000-8000-000000000004", "icon": "git-branch", "title": "GitOps from day one", "text": "Everything lives in Git: app code, pipelines and infrastructure.", "visible": true, "order": 4 },
+    { "id": "f1e2d3c4-0000-4000-8000-000000000005", "icon": "activity", "title": "Debugging, on purpose", "text": "We break things in class and fix them together, using logs, metrics and traces.", "visible": true, "order": 5 },
+    { "id": "f1e2d3c4-0000-4000-8000-000000000006", "icon": "graduation-cap", "title": "Interview-ready portfolio", "text": "Mock interviews, resume review and a project write-up you can share with recruiters.", "visible": true, "order": 6 }
+  ],
+  "project": {
+    "title": "ShopStack: a production simulation on AWS",
+    "description": "A microservices e-commerce app that you take from a laptop to a production-grade platform. You containerise it, provision infrastructure with Terraform, ship through GitHub Actions and Jenkins to EKS, add Prometheus and Grafana, then handle staged incidents like a failing deploy, a memory leak and a broken DNS record.",
+    "architectureImage": "https://placehold.co/1600x900/0B1726/E6EEF5/png?text=Architecture+Diagram",
+    "demoVideoId": "REPLACE_ME",
+    "screenshots": [
+      { "id": "a5c0e1d2-0000-4000-8000-000000000001", "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=CI%2FCD+Pipeline", "caption": "GitHub Actions pipeline: test, build, scan, deploy", "visible": true, "order": 1 },
+      { "id": "a5c0e1d2-0000-4000-8000-000000000002", "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Grafana+Dashboard", "caption": "Grafana dashboard with golden signals", "visible": true, "order": 2 },
+      { "id": "a5c0e1d2-0000-4000-8000-000000000003", "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Kubernetes+Workloads", "caption": "Workloads running on EKS", "visible": true, "order": 3 },
+      { "id": "a5c0e1d2-0000-4000-8000-000000000004", "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Terraform+Plan", "caption": "Terraform plan reviewed in a pull request", "visible": true, "order": 4 },
+      { "id": "a5c0e1d2-0000-4000-8000-000000000005", "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Incident+Postmortem", "caption": "Incident timeline and postmortem", "visible": true, "order": 5 },
+      { "id": "a5c0e1d2-0000-4000-8000-000000000006", "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Cost+Explorer", "caption": "Cost tracking with budgets and alerts", "visible": true, "order": 6 }
+    ]
+  },
+  "batch": {
+    "name": "DevOps & Cloud Weekend Batch",
+    "startDate": "2027-01-11T19:00:00+05:30",
+    "days": "Saturday & Sunday",
+    "timing": "7:00 to 9:30 PM IST",
+    "durationWeeks": 16,
+    "mode": "Live online (Zoom) + recordings",
+    "seatsTotal": 30,
+    "fee": "",
+    "includes": [
+      "120+ hours of live, interactive classes",
+      "Class recordings for the whole duration",
+      "Production simulation project on AWS",
+      "Weekly doubt-clearing sessions",
+      "Resume review and two mock interviews",
+      "Private WhatsApp community"
+    ]
+  },
+  "curriculum": [
+    { "id": "b7d1e2f3-0000-4000-8000-000000000001", "module": "01", "title": "Linux and Networking Foundations", "topics": ["Shell, processes, permissions and systemd", "Bash scripting for automation", "DNS, HTTP, TLS and load balancing", "SSH, firewalls and troubleshooting tools"], "visible": true, "order": 1 },
+    { "id": "b7d1e2f3-0000-4000-8000-000000000002", "module": "02", "title": "Git and Collaboration", "topics": ["Branching strategies and pull requests", "Merge conflicts and rebasing", "Code review and protected branches"], "visible": true, "order": 2 },
+    { "id": "b7d1e2f3-0000-4000-8000-000000000003", "module": "03", "title": "CI/CD with Jenkins and GitHub Actions", "topics": ["Pipeline design: test, build, scan, deploy", "Jenkins pipelines and shared libraries", "GitHub Actions with OIDC to AWS", "Artifact versioning and release strategies"], "visible": true, "order": 3 },
+    { "id": "b7d1e2f3-0000-4000-8000-000000000004", "module": "04", "title": "Docker and Containers", "topics": ["Images, layers and multi-stage builds", "Networking and volumes", "Image scanning and registries"], "visible": true, "order": 4 },
+    { "id": "b7d1e2f3-0000-4000-8000-000000000005", "module": "05", "title": "Kubernetes in Practice", "topics": ["Pods, Deployments, Services and Ingress", "ConfigMaps, Secrets and RBAC", "Helm charts and GitOps with Argo CD", "Autoscaling and rolling updates on EKS"], "visible": true, "order": 5 },
+    { "id": "b7d1e2f3-0000-4000-8000-000000000006", "module": "06", "title": "Terraform and Infrastructure as Code", "topics": ["Providers, state and remote backends", "Modules and environments", "Plan reviews in pull requests"], "visible": true, "order": 6 },
+    { "id": "b7d1e2f3-0000-4000-8000-000000000007", "module": "07", "title": "AWS and Azure Core Services", "topics": ["IAM, VPC, EC2, S3, RDS and EKS", "Azure VNets, VMs and AKS basics", "Cost control and tagging"], "visible": true, "order": 7 },
+    { "id": "b7d1e2f3-0000-4000-8000-000000000008", "module": "08", "title": "Monitoring and Incident Response", "topics": ["Prometheus metrics and alerting", "Grafana dashboards", "Logs, on-call basics and postmortems"], "visible": true, "order": 8 }
+  ],
+  "sampleClass": {
+    "title": "Sample class: Kubernetes rolling updates and rollbacks",
+    "description": "A full, unedited class from a previous batch. Watch how a session runs: concept first, then a live demo on EKS, then students try it and ask questions.",
+    "videoId": "REPLACE_ME"
+  },
+  "trainer": {
+    "name": "Demo Trainer",
+    "role": "Senior DevOps Engineer (demo role)",
+    "bio": "Placeholder bio. Eight years building and running cloud platforms: CI/CD pipelines, Kubernetes clusters and Terraform-managed infrastructure for production workloads. Teaches the way work actually happens, with real tools and real failure modes.",
+    "photo": "https://placehold.co/640x800/0B1726/FFFFFF/png?text=Trainer+Photo",
+    "certifications": [
+      { "id": "d1c2b3a4-0000-4000-8000-000000000001", "name": "AWS Certified Solutions Architect – Associate", "url": "" },
+      { "id": "d1c2b3a4-0000-4000-8000-000000000002", "name": "Certified Kubernetes Administrator (CKA)", "url": "" },
+      { "id": "d1c2b3a4-0000-4000-8000-000000000003", "name": "HashiCorp Certified: Terraform Associate", "url": "" }
+    ]
+  },
+  "videos": [
+    { "id": "e0f1a2b3-0000-4000-8000-000000000001", "videoId": "REPLACE_ME", "title": "Kubernetes Deployments explained with a live rollback", "category": "Kubernetes", "featured": true, "visible": true, "order": 1 },
+    { "id": "e0f1a2b3-0000-4000-8000-000000000002", "videoId": "REPLACE_ME", "title": "Terraform remote state and locking on S3", "category": "Terraform", "featured": true, "visible": true, "order": 2 },
+    { "id": "e0f1a2b3-0000-4000-8000-000000000003", "videoId": "REPLACE_ME", "title": "IAM roles for GitHub Actions with OIDC", "category": "AWS", "featured": false, "visible": true, "order": 3 },
+    { "id": "e0f1a2b3-0000-4000-8000-000000000004", "videoId": "REPLACE_ME", "title": "Designing a CI/CD pipeline from scratch", "category": "CI/CD", "featured": true, "visible": true, "order": 4 },
+    { "id": "e0f1a2b3-0000-4000-8000-000000000005", "videoId": "REPLACE_ME", "title": "From support role to DevOps engineer: a student story", "category": "Student Stories", "featured": false, "visible": true, "order": 5 },
+    { "id": "e0f1a2b3-0000-4000-8000-000000000006", "videoId": "REPLACE_ME", "title": "Helm charts for a multi-service app", "category": "Kubernetes", "featured": false, "visible": true, "order": 6 }
+  ],
+  "playlistId": "",
+  "testimonials": [
+    { "id": "9a8b7c6d-0000-4000-8000-000000000001", "name": "Demo Student A", "role": "DevOps Engineer", "company": "Demo Company", "photo": "", "text": "Placeholder testimonial. The project was the turning point for me. In interviews I could walk through the whole pipeline and explain why each piece was there.", "linkedinUrl": "https://www.linkedin.com/in/REPLACE_ME", "videoId": "", "visible": true, "order": 1 },
+    { "id": "9a8b7c6d-0000-4000-8000-000000000002", "name": "Demo Student B", "role": "Cloud Engineer", "company": "Demo Company", "photo": "", "text": "Placeholder testimonial. Live classes made the difference. I could stop the trainer and ask why something failed, and we debugged it right there.", "linkedinUrl": "", "videoId": "", "visible": true, "order": 2 },
+    { "id": "9a8b7c6d-0000-4000-8000-000000000003", "name": "Demo Student C", "role": "Site Reliability Engineer", "company": "Demo Company", "photo": "", "text": "Placeholder testimonial. The incident simulations felt like a real on-call shift. That practice is what I talked about in my interviews.", "linkedinUrl": "https://www.linkedin.com/in/REPLACE_ME", "videoId": "", "visible": true, "order": 3 },
+    { "id": "9a8b7c6d-0000-4000-8000-000000000004", "name": "Demo Student D", "role": "Software Engineer", "company": "Demo Company", "photo": "", "text": "Placeholder video testimonial.", "linkedinUrl": "", "videoId": "REPLACE_ME", "visible": true, "order": 4 },
+    { "id": "9a8b7c6d-0000-4000-8000-000000000005", "name": "Demo Student E", "role": "Platform Engineer", "company": "Demo Company", "photo": "", "text": "Placeholder video testimonial.", "linkedinUrl": "", "videoId": "REPLACE_ME", "visible": true, "order": 5 }
+  ],
+  "faq": [
+    { "id": "7e6d5c4b-0000-4000-8000-000000000001", "q": "Do I need prior coding or DevOps experience?", "a": "No. You need to be comfortable with a computer and willing to practise. We start from Linux basics and build up step by step.", "visible": true, "order": 1 },
+    { "id": "7e6d5c4b-0000-4000-8000-000000000002", "q": "Are classes live or recorded?", "a": "Classes are live on weekends. Every class is recorded, so you can rewatch or catch up if you miss one.", "visible": true, "order": 2 },
+    { "id": "7e6d5c4b-0000-4000-8000-000000000003", "q": "Will I need to pay for AWS or Azure?", "a": "Most labs fit within free-tier limits. We set up budgets and alerts in the first week and show you how to tear resources down after each lab.", "visible": true, "order": 3 },
+    { "id": "7e6d5c4b-0000-4000-8000-000000000004", "q": "Do you guarantee a job?", "a": "No, and we think anyone who does is not being honest. We help you build real skills, a portfolio project and interview practice. The rest is your effort.", "visible": true, "order": 4 },
+    { "id": "7e6d5c4b-0000-4000-8000-000000000005", "q": "How do I join or ask a question?", "a": "Join the WhatsApp community or message us directly on WhatsApp. We reply personally, usually within a day.", "visible": true, "order": 5 }
+  ],
+  "updatedAt": "2026-12-06T00:00:00.000Z"
+}
