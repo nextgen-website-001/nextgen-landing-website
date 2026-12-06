@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
 <link rel="preload" href="/content/content.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="/css/styles.css">
+<script src="/js/early.js"></script>
 <link rel="modulepreload" href="/js/main.js">
 <link rel="modulepreload" href="/js/ui.js">
 <link rel="modulepreload" href="/js/icons.js">
@@ -34,7 +35,7 @@
 <body class="gate">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="announce" id="announce" hidden>
+<div class="announce" id="announce">
   <div class="container announce__in">
     <span class="announce__dot" aria-hidden="true"></span>
     <p class="announce__text" id="announce-text"></p>
@@ -73,9 +74,9 @@
     <div class="hero__bg" aria-hidden="true"></div>
     <div class="container hero__grid">
       <div class="hero__copy">
-        <a class="pill" id="hero-pill" href="#batch" hidden><span class="pill__dot" aria-hidden="true"></span><span id="hero-pill-text"></span></a>
+        <a class="pill is-pending" id="hero-pill" href="#batch"><span class="pill__dot" aria-hidden="true"></span><span id="hero-pill-text"></span></a>
         <h1 class="hero__title" id="hero-title">Learn DevOps the way <span class="grad">production</span> actually works</h1>
-        <p class="hero__sub" id="hero-sub">A live, cohort-based program where you build, break and fix a real cloud platform, mentored by an engineer who runs these systems at work.</p>
+        <p class="hero__sub" id="hero-sub">A live, cohort-based program where you build, break and fix a real cloud platform: CI/CD, Docker, Kubernetes, Terraform and AWS, mentored by an engineer who runs these systems at work.</p>
         <div class="hero__ctas">
           <a class="btn btn--primary btn--lg" data-wa="community" href="#community" target="_blank" rel="noopener"><span class="i" data-icon="message-circle"></span>Join WhatsApp Community</a>
           <a class="btn btn--ghost btn--lg" href="#demo"><span class="i" data-icon="play"></span>Watch Project Demo</a>

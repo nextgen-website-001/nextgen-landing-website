@@ -27,16 +27,18 @@ const parseDate = (s) => { const d = new Date(s); return Number.isNaN(d.getTime(
 const headline = (s) => esc(s).replace(/\*(.+?)\*/g, '<span class="grad">$1</span>');
 
 /* ---------- Sections ---------- */
+// The bar's space is reserved in HTML so it never shifts the page; we only fill
+// in the text, or remove it if disabled / dismissed for this exact text.
 function renderAnnouncement(a) {
   const bar = $('announce');
-  if (!a?.enabled || !a.text) return;
-  const key = `ng_announce_dismissed:${a.text}`;
-  try { if (localStorage.getItem(key)) return; } catch { /* storage blocked */ }
+  let dismissed = null;
+  try { dismissed = localStorage.getItem('ng_ann_dismissed'); } catch { /* storage blocked */ }
+  if (!a?.enabled || !a.text || dismissed === a.text) { bar.hidden = true; return; }
+  document.documentElement.classList.remove('ann-dismissed'); // new text: show again
   $('announce-text').textContent = a.text;
-  bar.hidden = false;
   bar.querySelector('.announce__close').addEventListener('click', () => {
     bar.hidden = true;
-    try { localStorage.setItem(key, '1'); } catch { /* ignore */ }
+    try { localStorage.setItem('ng_ann_dismissed', a.text); } catch { /* ignore */ }
   });
 }
 
@@ -45,9 +47,12 @@ function renderHero(hero = {}, stats = [], batch = {}, trainer = {}) {
   if (hero.subheadline) $('hero-sub').textContent = hero.subheadline;
 
   const start = parseDate(batch.startDate);
+  const pill = $('hero-pill');
   if (start && start > new Date()) {
     $('hero-pill-text').textContent = `Next batch starts ${fmtShort(start)}`;
-    $('hero-pill').hidden = false;
+    pill.classList.remove('is-pending');
+  } else {
+    pill.hidden = true;
   }
 
   const img = cleanUrl(hero.trainerImage || trainer.photo);
@@ -236,6 +241,7 @@ async function boot() {
   } catch (err) {
     console.warn('Content failed to load:', err.message);
     document.body.classList.add('content-failed');
+    $('announce').hidden = true;
     $('load-error').hidden = false;
     document.body.classList.add('ready');
     reveal();

@@ -108,6 +108,7 @@ code { font-family: var(--font-mono); font-size: .88em; }
    ========================================================= */
 .announce { background: var(--ink); color: var(--on-deep); font-size: var(--fs-xs); position: relative; z-index: 51; }
 .announce__in { display: flex; align-items: center; gap: 12px; min-height: 42px; padding-block: 8px; }
+.announce__text:empty::before { content: "\00a0"; }
 .announce__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); flex: none; box-shadow: 0 0 0 4px rgba(15,181,154,.2); }
 .announce__text { flex: 1; min-width: 0; font-weight: 500; }
 .announce__link { color: var(--brand); font-weight: 600; white-space: nowrap; }
@@ -587,4 +588,15 @@ body.content-failed [data-section], body.content-failed .hero, body.content-fail
 /* First-paint gate: the landing page shows once content.json has rendered, so
    nothing visibly jumps (CLS). Pure-CSS fallback reveals it after 3s regardless. */
 @keyframes ng-show { to { visibility: visible; } }
-body.gate:not(.ready) > * { visibility: hidden; animation: ng-show 0s 3s forwards !important; }
+/* Only below-the-fold parts wait; the header and hero paint immediately with
+   their dynamic slots (announcement, pill, stats) reserved so nothing jumps. */
+body.gate:not(.ready) .marquee,
+body.gate:not(.ready) main > section:not(.hero),
+body.gate:not(.ready) .footer { visibility: hidden; animation: ng-show 0s 3s forwards !important; }
+html.ann-dismissed .announce { display: none; }
+.pill.is-pending { visibility: hidden; }
+.stats:empty { min-height: 101px; }
+@media (max-width: 639px) { .stats:empty { min-height: 175px; } }
+#hero-pill-text:empty::before { content: "Next batch starts soon"; }
+/* Keep the announcement to one line so its reserved height is exact. */
+.announce__text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
