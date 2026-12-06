@@ -1,5 +1,5 @@
 {
-  "_demo": "DEMO CONTENT: every name, date, number and link in this file is placeholder data for testing. Replace it from the admin panel before going live.",
+  "_demo": "DEMO CONTENT: trainer name/role/bio/certifications, batch dates/timing/seat cap, testimonials, video IDs, screenshots and social/WhatsApp links are placeholders. Curriculum comes from 'RouteGo Project Planning.xlsx'; project details from the RouteGo docs. Replace placeholders from the admin panel before going live.",
   "site": {
     "brandName": "NextGen Institute",
     "tagline": "Live DevOps and Cloud training, taught by a working engineer.",
@@ -13,84 +13,669 @@
   },
   "announcement": {
     "enabled": true,
-    "text": "New weekend batch starts 11 Jan 2027 · Sat & Sun, 7:00 to 9:30 PM IST"
+    "text": "Next batch starts 11 Jan 2027 · live classes Mon–Fri, 7:00 to 8:30 PM IST"
   },
   "hero": {
     "headline": "Learn DevOps the way *production* actually works",
-    "subheadline": "A live, cohort-based program where you build, break and fix a real cloud platform: CI/CD, Docker, Kubernetes, Terraform and AWS, mentored by an engineer who runs these systems at work.",
-    "trainerImage": "https://placehold.co/640x800/0B1726/FFFFFF/png?text=Trainer+Photo"
+    "subheadline": "A six-month live program where you build, ship and run RouteGo, a 12-service bus-booking platform, on AWS: Linux, CI/CD, Docker, Kubernetes, Terraform, observability and real incident drills.",
+    "trainerImage": "/img/trainer-sm.webp"
   },
   "stats": [
-    { "id": "2f6c1e0a-8a1b-4c55-9d1e-1a2b3c4d5e01", "label": "Hours of live classes", "value": "120+", "visible": true, "order": 1 },
-    { "id": "2f6c1e0a-8a1b-4c55-9d1e-1a2b3c4d5e02", "label": "Hands-on labs", "value": "45", "visible": true, "order": 2 },
-    { "id": "2f6c1e0a-8a1b-4c55-9d1e-1a2b3c4d5e03", "label": "Weeks, start to finish", "value": "16", "visible": true, "order": 3 },
-    { "id": "2f6c1e0a-8a1b-4c55-9d1e-1a2b3c4d5e04", "label": "Students per batch, max", "value": "30", "visible": true, "order": 4 }
+    {
+      "id": "8097de84-233f-519a-ad67-184c54b00476",
+      "label": "Hours of live classes",
+      "value": "174",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "bbc4523c-b8d9-5e6d-89c6-57b52564023b",
+      "label": "Modules, Linux to capstone",
+      "value": "21",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "2beca9fd-4779-5b8a-960c-56d4f629d6ae",
+      "label": "Microservices in the project",
+      "value": "12",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "9ce8d68d-017e-5ff3-a642-aab50d10627b",
+      "label": "Weeks, start to finish",
+      "value": "26",
+      "visible": true,
+      "order": 4
+    }
   ],
   "comparison": {
     "problems": [
-      { "id": "c0a1b2c3-0001-4000-8000-000000000001", "text": "Recorded videos you watch at 2x and forget a week later" },
-      { "id": "c0a1b2c3-0001-4000-8000-000000000002", "text": "Toy 'hello world' demos that never touch a real cloud account" },
-      { "id": "c0a1b2c3-0001-4000-8000-000000000003", "text": "Tools taught one by one, with no idea how they fit together" },
-      { "id": "c0a1b2c3-0001-4000-8000-000000000004", "text": "Doubts sit in a comment section for days" },
-      { "id": "c0a1b2c3-0001-4000-8000-000000000005", "text": "A certificate, but nothing to show in an interview" }
+      {
+        "id": "c0a1b2c3-0001-4000-8000-000000000001",
+        "text": "Recorded videos you watch at 2x and forget a week later"
+      },
+      {
+        "id": "c0a1b2c3-0001-4000-8000-000000000002",
+        "text": "Toy 'hello world' demos that never touch a real cloud account"
+      },
+      {
+        "id": "c0a1b2c3-0001-4000-8000-000000000003",
+        "text": "Tools taught one by one, with no idea how they fit together"
+      },
+      {
+        "id": "c0a1b2c3-0001-4000-8000-000000000004",
+        "text": "Doubts sit in a comment section for days"
+      },
+      {
+        "id": "c0a1b2c3-0001-4000-8000-000000000005",
+        "text": "A certificate, but nothing to show in an interview"
+      }
     ],
     "solutions": [
-      { "id": "c0a1b2c3-0002-4000-8000-000000000001", "text": "Live classes with recordings, so you can ask while you learn" },
-      { "id": "c0a1b2c3-0002-4000-8000-000000000002", "text": "Every lab runs on real AWS and Azure resources, with cost guardrails" },
-      { "id": "c0a1b2c3-0002-4000-8000-000000000003", "text": "One production simulation project that connects every tool" },
-      { "id": "c0a1b2c3-0002-4000-8000-000000000004", "text": "Doubt sessions every week and an active community" },
-      { "id": "c0a1b2c3-0002-4000-8000-000000000005", "text": "A GitHub portfolio and an architecture you can explain end to end" }
+      {
+        "id": "c0a1b2c3-0002-4000-8000-000000000001",
+        "text": "Live classes with recordings, so you can ask while you learn"
+      },
+      {
+        "id": "c0a1b2c3-0002-4000-8000-000000000002",
+        "text": "Labs run on real AWS resources, with budgets, alerts and teardown from week one"
+      },
+      {
+        "id": "c0a1b2c3-0002-4000-8000-000000000003",
+        "text": "One project, RouteGo, that every module adds a real layer to"
+      },
+      {
+        "id": "c0a1b2c3-0002-4000-8000-000000000004",
+        "text": "Doubt sessions every week and an active community"
+      },
+      {
+        "id": "c0a1b2c3-0002-4000-8000-000000000005",
+        "text": "Seven written postmortems and a capstone you can explain end to end"
+      }
     ]
   },
   "features": [
-    { "id": "f1e2d3c4-0000-4000-8000-000000000001", "icon": "server", "title": "A production simulation, not a toy app", "text": "You run a multi-service app the way a real team does: environments, pipelines, monitoring, on-call style incidents and postmortems.", "visible": true, "order": 1 },
-    { "id": "f1e2d3c4-0000-4000-8000-000000000002", "icon": "users", "title": "Small live batches", "text": "Capped batch size so every student gets questions answered in class.", "visible": true, "order": 2 },
-    { "id": "f1e2d3c4-0000-4000-8000-000000000003", "icon": "briefcase", "title": "Taught by a working engineer", "text": "Lessons come from systems in production today, not from a slide deck written years ago.", "visible": true, "order": 3 },
-    { "id": "f1e2d3c4-0000-4000-8000-000000000004", "icon": "git-branch", "title": "GitOps from day one", "text": "Everything lives in Git: app code, pipelines and infrastructure.", "visible": true, "order": 4 },
-    { "id": "f1e2d3c4-0000-4000-8000-000000000005", "icon": "activity", "title": "Debugging, on purpose", "text": "We break things in class and fix them together, using logs, metrics and traces.", "visible": true, "order": 5 },
-    { "id": "f1e2d3c4-0000-4000-8000-000000000006", "icon": "graduation-cap", "title": "Interview-ready portfolio", "text": "Mock interviews, resume review and a project write-up you can share with recruiters.", "visible": true, "order": 6 }
+    {
+      "id": "f1e2d3c4-0000-4000-8000-000000000001",
+      "icon": "server",
+      "title": "A real production platform, not a toy app",
+      "text": "You run RouteGo, a 12-service bus-booking platform, the way a real team does: environments, pipelines, monitoring, incident drills and postmortems.",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "f1e2d3c4-0000-4000-8000-000000000002",
+      "icon": "users",
+      "title": "Small live batches",
+      "text": "Capped batch size so every student gets questions answered in class.",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "f1e2d3c4-0000-4000-8000-000000000003",
+      "icon": "briefcase",
+      "title": "Taught by a working engineer",
+      "text": "Lessons come from systems in production today, not from a slide deck written years ago.",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "f1e2d3c4-0000-4000-8000-000000000004",
+      "icon": "git-branch",
+      "title": "GitOps from day one",
+      "text": "Everything lives in Git: app code, pipelines, Kubernetes manifests and Terraform.",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "f1e2d3c4-0000-4000-8000-000000000005",
+      "icon": "activity",
+      "title": "Debugging, on purpose",
+      "text": "We break things in class and fix them together, using logs, metrics and traces.",
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "f1e2d3c4-0000-4000-8000-000000000006",
+      "icon": "graduation-cap",
+      "title": "Interview-ready portfolio",
+      "text": "Your incident postmortems become interview stories, plus resume review and mock interviews.",
+      "visible": true,
+      "order": 6
+    }
   ],
   "project": {
-    "title": "ShopStack: a production simulation on AWS",
-    "description": "A microservices e-commerce app that you take from a laptop to a production-grade platform. You containerise it, provision infrastructure with Terraform, ship through GitHub Actions and Jenkins to EKS, add Prometheus and Grafana, then handle staged incidents like a failing deploy, a memory leak and a broken DNS record.",
-    "architectureImage": "https://placehold.co/1600x900/0B1726/E6EEF5/png?text=Architecture+Diagram",
+    "title": "RouteGo: a production bus-booking platform on AWS",
+    "description": "RouteGo is an intercity bus-booking platform, like a small redBus, built as 12 services that each own one job and their own data. Operators add buses and schedules, customers search, hold seats for 10 minutes and pay, and admins approve operators and read the audit log. You take it from a Linux server to EKS behind CloudFront, ship every service through a secure pipeline, rebuild it all with Terraform, watch it with Prometheus, Grafana and ELK, then break it on purpose and fix it.",
+    "architectureImage": "/img/routego-architecture.webp",
     "demoVideoId": "REPLACE_ME",
+    "highlights": [
+      {
+        "id": "bd19bf5a-70e0-5ae8-9163-0eaba56a04f2",
+        "title": "A seat is never sold twice",
+        "text": "Fire 100 requests at one seat. DynamoDB conditional writes let exactly one win.",
+        "visible": true,
+        "order": 1
+      },
+      {
+        "id": "527c466b-40a4-5088-a8f3-5aa2c60b65ab",
+        "title": "A payment is never lost",
+        "text": "Replay the same webhook five times and get one booking, thanks to queues, retries and dead-letter queues.",
+        "visible": true,
+        "order": 2
+      },
+      {
+        "id": "da811830-c096-5891-adbd-ae1ccca57fd4",
+        "title": "Held seats free themselves",
+        "text": "A delayed SQS message acts as a 10-minute timer. Hold a seat, don't pay, watch it come back.",
+        "visible": true,
+        "order": 3
+      },
+      {
+        "id": "56106a52-5984-5157-b7f3-e1b759f2afa7",
+        "title": "Late payment, automatic refund",
+        "text": "Pay after the hold expires and the system refunds you on its own.",
+        "visible": true,
+        "order": 4
+      },
+      {
+        "id": "743bd7e7-73b5-588c-aba2-a4116ed8c107",
+        "title": "Email outages never block bookings",
+        "text": "Stop the Notification service, book a trip, start it again. The email still arrives.",
+        "visible": true,
+        "order": 5
+      },
+      {
+        "id": "7972e58a-9343-5778-b2ae-bb0308b57258",
+        "title": "Every change is audited",
+        "text": "Services publish audit events to an append-only log that admins can browse.",
+        "visible": true,
+        "order": 6
+      }
+    ],
     "screenshots": [
-      { "id": "a5c0e1d2-0000-4000-8000-000000000001", "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=CI%2FCD+Pipeline", "caption": "GitHub Actions pipeline: test, build, scan, deploy", "visible": true, "order": 1 },
-      { "id": "a5c0e1d2-0000-4000-8000-000000000002", "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Grafana+Dashboard", "caption": "Grafana dashboard with golden signals", "visible": true, "order": 2 },
-      { "id": "a5c0e1d2-0000-4000-8000-000000000003", "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Kubernetes+Workloads", "caption": "Workloads running on EKS", "visible": true, "order": 3 },
-      { "id": "a5c0e1d2-0000-4000-8000-000000000004", "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Terraform+Plan", "caption": "Terraform plan reviewed in a pull request", "visible": true, "order": 4 },
-      { "id": "a5c0e1d2-0000-4000-8000-000000000005", "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Incident+Postmortem", "caption": "Incident timeline and postmortem", "visible": true, "order": 5 },
-      { "id": "a5c0e1d2-0000-4000-8000-000000000006", "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Cost+Explorer", "caption": "Cost tracking with budgets and alerts", "visible": true, "order": 6 }
+      {
+        "id": "a7a00a27-4628-5d00-be63-538eee8a1f8d",
+        "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=GitHub+Actions+pipeline",
+        "caption": "Service pipeline: build, test, Sonar, Gitleaks, Trivy, push to ECR",
+        "visible": true,
+        "order": 1
+      },
+      {
+        "id": "43ec5a27-5ab8-5758-b072-e41c7c94b030",
+        "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Grafana+dashboard",
+        "caption": "Grafana: golden signals for every RouteGo service",
+        "visible": true,
+        "order": 2
+      },
+      {
+        "id": "010a8b08-ef67-596c-a7ed-ae2c612cc474",
+        "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=EKS+workloads",
+        "caption": "RouteGo services running on EKS",
+        "visible": true,
+        "order": 3
+      },
+      {
+        "id": "fa21babe-7cc2-52d5-bafe-c4247d04676b",
+        "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Kibana+traces",
+        "caption": "Following one booking across services in Kibana APM",
+        "visible": true,
+        "order": 4
+      },
+      {
+        "id": "205ab4cb-f08c-5e5d-89e3-4e28c5b9c5c1",
+        "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Terraform+plan",
+        "caption": "Terraform plan reviewed in a pull request",
+        "visible": true,
+        "order": 5
+      },
+      {
+        "id": "2ebefc1c-c5ec-5493-b301-d224099ee559",
+        "url": "https://placehold.co/1280x720/0B1726/FFFFFF/png?text=Incident+postmortem",
+        "caption": "Incident timeline and blameless postmortem",
+        "visible": true,
+        "order": 6
+      }
     ]
   },
   "batch": {
-    "name": "DevOps & Cloud Weekend Batch",
+    "name": "DevOps with RouteGo: core batch",
     "startDate": "2027-01-11T19:00:00+05:30",
-    "days": "Saturday & Sunday",
-    "timing": "7:00 to 9:30 PM IST",
-    "durationWeeks": 16,
-    "mode": "Live online (Zoom) + recordings",
+    "days": "Monday to Friday, plus weekend recorded lessons",
+    "timing": "7:00 to 8:30 PM IST",
+    "durationWeeks": 26,
+    "mode": "Live online + recordings",
     "seatsTotal": 30,
     "fee": "",
     "includes": [
-      "120+ hours of live, interactive classes",
-      "Class recordings for the whole duration",
-      "Production simulation project on AWS",
-      "Weekly doubt-clearing sessions",
-      "Resume review and two mock interviews",
+      "116 live classes (174 hours)",
+      "69 short recorded lessons for weekends",
+      "Build and run RouteGo on AWS, end to end",
+      "7 incident drills, each with a written postmortem",
+      "Capstone: your own production-grade RouteGo",
+      "Resume, LinkedIn and mock interviews",
       "Private WhatsApp community"
     ]
   },
   "curriculum": [
-    { "id": "b7d1e2f3-0000-4000-8000-000000000001", "module": "01", "title": "Linux and Networking Foundations", "topics": ["Shell, processes, permissions and systemd", "Bash scripting for automation", "DNS, HTTP, TLS and load balancing", "SSH, firewalls and troubleshooting tools"], "visible": true, "order": 1 },
-    { "id": "b7d1e2f3-0000-4000-8000-000000000002", "module": "02", "title": "Git and Collaboration", "topics": ["Branching strategies and pull requests", "Merge conflicts and rebasing", "Code review and protected branches"], "visible": true, "order": 2 },
-    { "id": "b7d1e2f3-0000-4000-8000-000000000003", "module": "03", "title": "CI/CD with Jenkins and GitHub Actions", "topics": ["Pipeline design: test, build, scan, deploy", "Jenkins pipelines and shared libraries", "GitHub Actions with OIDC to AWS", "Artifact versioning and release strategies"], "visible": true, "order": 3 },
-    { "id": "b7d1e2f3-0000-4000-8000-000000000004", "module": "04", "title": "Docker and Containers", "topics": ["Images, layers and multi-stage builds", "Networking and volumes", "Image scanning and registries"], "visible": true, "order": 4 },
-    { "id": "b7d1e2f3-0000-4000-8000-000000000005", "module": "05", "title": "Kubernetes in Practice", "topics": ["Pods, Deployments, Services and Ingress", "ConfigMaps, Secrets and RBAC", "Helm charts and GitOps with Argo CD", "Autoscaling and rolling updates on EKS"], "visible": true, "order": 5 },
-    { "id": "b7d1e2f3-0000-4000-8000-000000000006", "module": "06", "title": "Terraform and Infrastructure as Code", "topics": ["Providers, state and remote backends", "Modules and environments", "Plan reviews in pull requests"], "visible": true, "order": 6 },
-    { "id": "b7d1e2f3-0000-4000-8000-000000000007", "module": "07", "title": "AWS and Azure Core Services", "topics": ["IAM, VPC, EC2, S3, RDS and EKS", "Azure VNets, VMs and AKS basics", "Cost control and tagging"], "visible": true, "order": 7 },
-    { "id": "b7d1e2f3-0000-4000-8000-000000000008", "module": "08", "title": "Monitoring and Incident Response", "topics": ["Prometheus metrics and alerting", "Grafana dashboards", "Logs, on-call basics and postmortems"], "visible": true, "order": 8 }
+    {
+      "id": "0115392a-40e5-5fde-8f29-f1bea1c1f265",
+      "module": "00",
+      "title": "DevOps foundations and meet RouteGo",
+      "outcome": "student knows why DevOps exists, how a real IT company ships software, which roles and tools exist, and what RouteGo is.",
+      "milestone": "students have seen RouteGo running live and know what they will build, module by module.",
+      "topics": [
+        "What is DevOps and why the industry adopted it",
+        "SDLC, Agile/Scrum and how a real IT company works",
+        "DevOps roles, career and what the market asks for",
+        "Meet RouteGo: the project we build all course",
+        "The DevOps toolchain and the course roadmap",
+        "Lab setup and ways of working"
+      ],
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "97bede62-93ea-5367-8b47-8ead78558105",
+      "module": "01",
+      "title": "Linux",
+      "outcome": "student can run, secure, tune and troubleshoot a Linux server like a 3-4 year engineer, using only the terminal.",
+      "milestone": "a hardened Linux server ready to host RouteGo (users, SSH, services, disks, monitoring commands).",
+      "topics": [
+        "Why Linux? Where the industry uses it",
+        "Linux architecture and the boot process",
+        "Filesystem layout and navigation",
+        "Working with files, links and vim",
+        "Users, groups and sudo",
+        "Permissions, ownership and special bits",
+        "Package management and installing software",
+        "Text processing for log analysis",
+        "Processes, signals and jobs",
+        "systemd, journald and scheduling",
+        "Linux networking commands",
+        "Storage: disks, partitions, LVM and growing volumes",
+        "Memory, limits and cgroups",
+        "Performance troubleshooting like a senior engineer",
+        "Linux troubleshooting drill + assessment"
+      ],
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "c2604fab-eddd-54e8-b4f4-1131f247bd70",
+      "module": "02",
+      "title": "Shell scripting",
+      "outcome": "student writes safe, reusable, tested bash scripts for server, CI and AWS automation.",
+      "milestone": "health-check, backup, cleanup and deploy-with-rollback scripts for RouteGo.",
+      "topics": [
+        "Why scripting? Bash basics",
+        "Conditions and loops",
+        "Functions, arrays and script structure",
+        "Text and data tools inside scripts",
+        "Real automation: backups, cleanup, alerts",
+        "Production-grade scripts",
+        "Scripts in CI/CD and the cloud",
+        "Project: deploy with rollback + live coding"
+      ],
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "a5d8c23a-47f0-5878-8eac-7b75e1c23a9b",
+      "module": "03",
+      "title": "Python for DevOps",
+      "outcome": "student writes Python tools and AWS automation (boto3) that interviewers expect from a mid-level DevOps engineer.",
+      "milestone": "Python tools that check service health, audit AWS cost hygiene and manage RouteGo queues.",
+      "topics": [
+        "Why Python in DevOps + basics",
+        "Files, JSON/YAML, errors and CLIs",
+        "HTTP and APIs",
+        "AWS automation with boto3",
+        "Python in Lambda and Kubernetes + live coding"
+      ],
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "228818ea-e481-5c51-a65b-19ae978f229f",
+      "module": "04",
+      "title": "Git and GitHub",
+      "outcome": "student works like a team member (branches, PRs, reviews, releases), understands Git internals, and can recover from any Git mistake.",
+      "milestone": "protected RouteGo repos with PR reviews, CODEOWNERS, pre-commit hooks and tagged releases.",
+      "topics": [
+        "Why version control? Git basics",
+        "Branching, merging and conflicts",
+        "Pull requests and collaboration",
+        "Branching strategies and releases",
+        "Undo, recovery and leaked secrets",
+        "Git internals, hooks and repo design",
+        "GitHub administration and security"
+      ],
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "9dad9c4e-2452-508f-adbf-94b8099da22b",
+      "module": "05",
+      "title": "Networking for DevOps",
+      "outcome": "student can explain and debug any network path RouteGo uses: DNS, TCP, HTTP, TLS, load balancers, firewalls, CDN.",
+      "milestone": "RouteGo VPC subnet design done on paper and nginx reverse proxy in front of RouteGo services.",
+      "topics": [
+        "Why networking matters + OSI/TCP-IP models",
+        "IP addressing, CIDR and subnetting",
+        "TCP, UDP and ports",
+        "DNS deep dive",
+        "HTTP, APIs on the wire",
+        "TLS, certificates and mTLS",
+        "Load balancers and reverse proxies",
+        "Firewalls, NAT, VPN and secure access",
+        "CDN, rate limiting, API gateways and service mesh",
+        "Network troubleshooting lab"
+      ],
+      "visible": true,
+      "order": 6
+    },
+    {
+      "id": "af3b2e13-1112-5d3f-88e4-66484e6dce09",
+      "module": "06",
+      "title": "How apps are built (APIs, build tools, databases, messaging)",
+      "outcome": "student understands what developers hand over and what an app needs to run, so they can deploy and debug RouteGo services with confidence.",
+      "milestone": "Booking API built and running locally with Postgres; one full booking traced through the services.",
+      "topics": [
+        "Why DevOps must understand apps",
+        "Build tools and artifacts",
+        "Config, secrets and the 12-factor app",
+        "APIs and authentication",
+        "Databases for DevOps",
+        "Messaging, caching and eventual consistency",
+        "Reliability patterns developers and DevOps share"
+      ],
+      "visible": true,
+      "order": 7
+    },
+    {
+      "id": "4176ee35-adab-59dd-a95a-81ba03b2255a",
+      "module": "07",
+      "title": "AWS part 1 (IAM, VPC, EC2, data, messaging, governance)",
+      "outcome": "student builds the RouteGo foundation on AWS by hand (console + CLI) at the depth expected of a 3-4 year cloud engineer.",
+      "milestone": "full RouteGo running on EC2 with RDS, DynamoDB, SNS/SQS, S3, SES, secrets: built by hand.",
+      "topics": [
+        "Why cloud? Why AWS?",
+        "Account safety, billing and CLI",
+        "IAM basics",
+        "VPC basics",
+        "EC2 basics",
+        "S3",
+        "IAM deep dive: roles, STS and policy evaluation",
+        "VPC security and endpoints",
+        "ALB, Auto Scaling and Session Manager",
+        "Route 53 and ACM",
+        "RDS PostgreSQL",
+        "DynamoDB",
+        "SNS, SQS and EventBridge",
+        "Secrets Manager, Parameter Store and KMS",
+        "ECR + run RouteGo on EC2 end to end",
+        "CloudWatch, CloudTrail and AWS Config",
+        "Multi-account governance",
+        "Advanced networking and cost control"
+      ],
+      "visible": true,
+      "order": 8
+    },
+    {
+      "id": "229459c5-bd88-5bfb-9443-4ac7fd81716e",
+      "module": "08",
+      "title": "Ansible configuration management",
+      "outcome": "student automates server configuration and rolling deploys with Ansible, and knows when to use Ansible vs Terraform.",
+      "milestone": "the EC2 setup done by hand in Module 7 is now one Ansible playbook + a golden AMI built with Packer.",
+      "topics": [
+        "Why configuration management? Ansible basics",
+        "Playbooks, modules and idempotency",
+        "Roles, templates and dynamic inventory",
+        "Vault, loops, conditions and rolling updates"
+      ],
+      "visible": true,
+      "order": 9
+    },
+    {
+      "id": "ac394592-8bb6-5ee5-9b2a-fb76bb592303",
+      "module": "09",
+      "title": "Docker and containers",
+      "outcome": "student builds small, secure, fast-building images for every RouteGo service and understands container internals.",
+      "milestone": "all RouteGo services containerised, scanned and pushed to ECR; full stack runs with docker compose.",
+      "topics": [
+        "Why containers?",
+        "Docker basics",
+        "Images and the Dockerfile",
+        "Multi-stage builds and small images",
+        "Volumes and storage",
+        "Docker networking",
+        "Docker Compose",
+        "Registries, tags and versioning",
+        "Container security",
+        "Docker troubleshooting lab"
+      ],
+      "visible": true,
+      "order": 10
+    },
+    {
+      "id": "67c1cf43-ec49-5da5-aac0-1cdc680b9f21",
+      "module": "10",
+      "title": "CI/CD: GitHub Actions, Jenkins, artifacts, SonarQube, Gitleaks, Trivy -> ECR",
+      "outcome": "student builds secure, fast, reusable CI pipelines for 12 services in GitHub Actions and Jenkins, with zero stored AWS keys.",
+      "milestone": "every RouteGo repo has a pipeline: build, test, coverage gate, Sonar, Gitleaks, Trivy, signed image to ECR with OIDC.",
+      "topics": [
+        "Why CI/CD?",
+        "GitHub Actions basics",
+        "GitHub Actions in depth",
+        "Tests and coverage gates",
+        "Artifact management: Nexus and JFrog Artifactory",
+        "SonarQube quality gates",
+        "Secret and dependency scanning",
+        "Jenkins fundamentals",
+        "Jenkins pipelines in depth",
+        "Image build, Trivy and push to ECR with OIDC",
+        "Pipelines at scale",
+        "Pipeline troubleshooting drill"
+      ],
+      "visible": true,
+      "order": 11
+    },
+    {
+      "id": "05f255d9-3ec4-517b-8c3a-6e7ecce39e51",
+      "module": "11",
+      "title": "Kubernetes (kind/minikube first, then manifests, Helm, Kustomize, internals)",
+      "outcome": "student deploys, scales, secures and debugs RouteGo on Kubernetes and can handle CKA-level and senior interview questions.",
+      "milestone": "all RouteGo services on a local cluster with probes, limits, HPA, NetworkPolicies, Helm/Kustomize overlays.",
+      "topics": [
+        "Why Kubernetes?",
+        "Architecture and first cluster",
+        "Pods and kubectl",
+        "Deployments and rollouts",
+        "Services and service discovery",
+        "ConfigMaps and Secrets",
+        "Namespaces, requests, limits and quotas",
+        "Health probes and graceful shutdown",
+        "Storage and StatefulSets",
+        "Jobs, CronJobs and DaemonSets",
+        "Ingress and Gateway API",
+        "Helm",
+        "Kustomize",
+        "Scheduling and availability",
+        "Autoscaling",
+        "RBAC and service accounts",
+        "Pod security and NetworkPolicies",
+        "Troubleshooting lab 1: workloads"
+      ],
+      "visible": true,
+      "order": 12
+    },
+    {
+      "id": "d0f9c179-bd76-5f3a-9994-b992596ecd0c",
+      "module": "12",
+      "title": "AWS part 2 (EKS, Pod Identity, ALB, CloudFront, GitOps, progressive delivery)",
+      "outcome": "student runs RouteGo on EKS behind ALB + CloudFront, with keyless AWS access, GitOps and safe progressive deployments.",
+      "milestone": "RouteGo live on EKS; merge to main -> ArgoCD sync -> canary rollout with automatic rollback.",
+      "topics": [
+        "Why managed Kubernetes? EKS vs ECS vs others",
+        "EKS cluster and add-ons",
+        "EKS access management",
+        "Pod Identity and IRSA",
+        "Load balancing, DNS and certs on EKS",
+        "CloudFront and WAF",
+        "CD to EKS with GitHub Actions",
+        "GitOps with ArgoCD",
+        "ECS Fargate and multi-cloud awareness",
+        "End-to-end CD failure drill"
+      ],
+      "visible": true,
+      "order": 13
+    },
+    {
+      "id": "04fc1a2f-dcfd-520a-b91f-bcd5571c4a0b",
+      "module": "13",
+      "title": "Terraform (rebuild everything as code)",
+      "outcome": "student rebuilds the whole RouteGo platform with Terraform, tested and policy-checked, from a pipeline.",
+      "milestone": "RouteGo.Infra applied end to end from CI: bootstrap -> foundation -> eks -> edge.",
+      "topics": [
+        "Why Infrastructure as Code?",
+        "Terraform basics and workflow",
+        "Variables, outputs, locals and data sources",
+        "State and remote backends",
+        "Meta-arguments, expressions and functions",
+        "Modules",
+        "Rebuild the RouteGo foundation",
+        "Rebuild EKS and the edge",
+        "Environments and layering",
+        "Terraform in CI/CD",
+        "Terraform troubleshooting and scenarios"
+      ],
+      "visible": true,
+      "order": 14
+    },
+    {
+      "id": "975ddc1b-6800-552b-8943-61a86fa3087a",
+      "module": "14",
+      "title": "Serverless (Lambda, API Gateway, SAM)",
+      "outcome": "student builds, deploys and operates RouteGo's Ticket Generator and Webhook Receiver Lambdas.",
+      "milestone": "Ticket Generator and Webhook Receiver deployed with SAM from CI, with alarms and idempotency proven.",
+      "topics": [
+        "Why serverless? Lambda fundamentals",
+        "Event sources",
+        "API Gateway",
+        "AWS SAM",
+        "Serverless operations"
+      ],
+      "visible": true,
+      "order": 15
+    },
+    {
+      "id": "5335f8f1-0660-51b4-9d62-6d106a517fd9",
+      "module": "15",
+      "title": "Observability (CloudWatch, Prometheus, Grafana, logs, traces, alerts)",
+      "outcome": "student sees the health of all RouteGo services on one screen, follows a request across services, and gets useful alerts before users notice.",
+      "milestone": "Prometheus + Grafana + Loki/EFK + OpenTelemetry on EKS, SLO-based alerts with runbooks.",
+      "topics": [
+        "Why observability?",
+        "SLIs, SLOs and the golden signals",
+        "CloudWatch",
+        "Prometheus",
+        "PromQL",
+        "Grafana",
+        "Alerting with Alertmanager",
+        "Centralised logging: EFK/ELK and Loki",
+        "Distributed tracing with OpenTelemetry",
+        "Platform and AWS service monitoring",
+        "On-call, runbooks and synthetic monitoring",
+        "Observability drill"
+      ],
+      "visible": true,
+      "order": 16
+    },
+    {
+      "id": "6754fdd1-9c67-5d52-af93-1dcc24c50293",
+      "module": "16",
+      "title": "DevSecOps and cloud security",
+      "outcome": "student secures RouteGo end to end (secrets, cluster, supply chain, AWS) and can answer senior security interview questions.",
+      "milestone": "Vault/External Secrets, Kyverno policies, signed images, GuardDuty/Security Hub on, PCI-style evidence pack.",
+      "topics": [
+        "Why DevSecOps? Threat modelling RouteGo",
+        "Secrets management at scale",
+        "AWS security services",
+        "Security incident lab"
+      ],
+      "visible": true,
+      "order": 17
+    },
+    {
+      "id": "18eb274a-ce8c-5900-8bc4-530118e5a32e",
+      "module": "17",
+      "title": "SRE, disaster recovery and FinOps",
+      "outcome": "student designs RouteGo for high availability and disaster recovery, load-tests it, and controls its cost like a senior engineer.",
+      "milestone": "DR plan with tested restore, load-test report and a cost-per-booking dashboard.",
+      "topics": [
+        "Why SRE? SRE vs DevOps",
+        "High availability design",
+        "Disaster recovery",
+        "FinOps: cloud cost at a senior level"
+      ],
+      "visible": true,
+      "order": 18
+    },
+    {
+      "id": "4f020db8-7115-5e8a-9864-91c6966c5a44",
+      "module": "18",
+      "title": "Platform engineering and AI in DevOps",
+      "outcome": "student understands where the DevOps role is heading (platform teams, AI-assisted operations, MLOps) and can talk about it in interviews.",
+      "milestone": "a self-service 'new RouteGo service' template and an AI-assisted incident summary workflow.",
+      "topics": [
+        "AI assistants in daily DevOps work"
+      ],
+      "visible": true,
+      "order": 19
+    },
+    {
+      "id": "cbdd0ebf-b37a-57f0-9ceb-90f9750b5dbd",
+      "module": "19",
+      "title": "Incident labs (simulated production incidents)",
+      "outcome": "student handles real-looking production incidents end to end: ticket, triage, fix, communication and blameless postmortem.",
+      "milestone": "7 postmortems written: these become the STAR stories for interviews.",
+      "topics": [
+        "Incident management process",
+        "Incident: bookings stuck in 'pending'",
+        "Incident: CrashLoopBackOff after a deploy",
+        "Incident: database trouble",
+        "Incident: 502/504 at the edge",
+        "Incident: AccessDenied after an IAM change",
+        "Incident: node pressure and cost spike",
+        "Game day"
+      ],
+      "visible": true,
+      "order": 20
+    },
+    {
+      "id": "b450e8e3-e8fa-5caf-b630-2525e05ca6c1",
+      "module": "20",
+      "title": "Capstone + interview prep",
+      "outcome": "student owns a full RouteGo platform built in their own AWS account and presents it confidently as real work experience.",
+      "milestone": "each student's own production-grade RouteGo, demoed live with break-and-fix.",
+      "topics": [
+        "Capstone kickoff",
+        "Checkpoint 1: infrastructure",
+        "Checkpoint 2: CI/CD and GitOps",
+        "Checkpoint 3: observability, security, DR",
+        "Capstone demo day",
+        "Resume, LinkedIn and your project story",
+        "Interview prep 1: fundamentals rapid-fire",
+        "Interview prep 2: scenarios and system design",
+        "Mock interviews",
+        "Working as a DevOps engineer"
+      ],
+      "visible": true,
+      "order": 21
+    }
   ],
   "sampleClass": {
     "title": "Sample class: Kubernetes rolling updates and rollbacks",
@@ -101,35 +686,187 @@
     "name": "Demo Trainer",
     "role": "Senior DevOps Engineer (demo role)",
     "bio": "Placeholder bio. Eight years building and running cloud platforms: CI/CD pipelines, Kubernetes clusters and Terraform-managed infrastructure for production workloads. Teaches the way work actually happens, with real tools and real failure modes.",
-    "photo": "https://placehold.co/640x800/0B1726/FFFFFF/png?text=Trainer+Photo",
+    "photo": "/img/trainer.webp",
     "certifications": [
-      { "id": "d1c2b3a4-0000-4000-8000-000000000001", "name": "AWS Certified Solutions Architect – Associate", "url": "" },
-      { "id": "d1c2b3a4-0000-4000-8000-000000000002", "name": "Certified Kubernetes Administrator (CKA)", "url": "" },
-      { "id": "d1c2b3a4-0000-4000-8000-000000000003", "name": "HashiCorp Certified: Terraform Associate", "url": "" }
+      {
+        "id": "d1c2b3a4-0000-4000-8000-000000000001",
+        "name": "AWS Certified Solutions Architect – Associate",
+        "url": ""
+      },
+      {
+        "id": "d1c2b3a4-0000-4000-8000-000000000002",
+        "name": "Certified Kubernetes Administrator (CKA)",
+        "url": ""
+      },
+      {
+        "id": "d1c2b3a4-0000-4000-8000-000000000003",
+        "name": "HashiCorp Certified: Terraform Associate",
+        "url": ""
+      }
     ]
   },
   "videos": [
-    { "id": "e0f1a2b3-0000-4000-8000-000000000001", "videoId": "REPLACE_ME", "title": "Kubernetes Deployments explained with a live rollback", "category": "Kubernetes", "featured": true, "visible": true, "order": 1 },
-    { "id": "e0f1a2b3-0000-4000-8000-000000000002", "videoId": "REPLACE_ME", "title": "Terraform remote state and locking on S3", "category": "Terraform", "featured": true, "visible": true, "order": 2 },
-    { "id": "e0f1a2b3-0000-4000-8000-000000000003", "videoId": "REPLACE_ME", "title": "IAM roles for GitHub Actions with OIDC", "category": "AWS", "featured": false, "visible": true, "order": 3 },
-    { "id": "e0f1a2b3-0000-4000-8000-000000000004", "videoId": "REPLACE_ME", "title": "Designing a CI/CD pipeline from scratch", "category": "CI/CD", "featured": true, "visible": true, "order": 4 },
-    { "id": "e0f1a2b3-0000-4000-8000-000000000005", "videoId": "REPLACE_ME", "title": "From support role to DevOps engineer: a student story", "category": "Student Stories", "featured": false, "visible": true, "order": 5 },
-    { "id": "e0f1a2b3-0000-4000-8000-000000000006", "videoId": "REPLACE_ME", "title": "Helm charts for a multi-service app", "category": "Kubernetes", "featured": false, "visible": true, "order": 6 }
+    {
+      "id": "e0f1a2b3-0000-4000-8000-000000000001",
+      "videoId": "REPLACE_ME",
+      "title": "Kubernetes Deployments explained with a live rollback",
+      "category": "Kubernetes",
+      "featured": true,
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "e0f1a2b3-0000-4000-8000-000000000002",
+      "videoId": "REPLACE_ME",
+      "title": "Terraform remote state and locking on S3",
+      "category": "Terraform",
+      "featured": true,
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "e0f1a2b3-0000-4000-8000-000000000003",
+      "videoId": "REPLACE_ME",
+      "title": "IAM roles for GitHub Actions with OIDC",
+      "category": "AWS",
+      "featured": false,
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "e0f1a2b3-0000-4000-8000-000000000004",
+      "videoId": "REPLACE_ME",
+      "title": "Designing a CI/CD pipeline from scratch",
+      "category": "CI/CD",
+      "featured": true,
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "e0f1a2b3-0000-4000-8000-000000000005",
+      "videoId": "REPLACE_ME",
+      "title": "From support role to DevOps engineer: a student story",
+      "category": "Student Stories",
+      "featured": false,
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "e0f1a2b3-0000-4000-8000-000000000006",
+      "videoId": "REPLACE_ME",
+      "title": "Helm charts for a multi-service app",
+      "category": "Kubernetes",
+      "featured": false,
+      "visible": true,
+      "order": 6
+    }
   ],
   "playlistId": "",
   "testimonials": [
-    { "id": "9a8b7c6d-0000-4000-8000-000000000001", "name": "Demo Student A", "role": "DevOps Engineer", "company": "Demo Company", "photo": "", "text": "Placeholder testimonial. The project was the turning point for me. In interviews I could walk through the whole pipeline and explain why each piece was there.", "linkedinUrl": "https://www.linkedin.com/in/REPLACE_ME", "videoId": "", "visible": true, "order": 1 },
-    { "id": "9a8b7c6d-0000-4000-8000-000000000002", "name": "Demo Student B", "role": "Cloud Engineer", "company": "Demo Company", "photo": "", "text": "Placeholder testimonial. Live classes made the difference. I could stop the trainer and ask why something failed, and we debugged it right there.", "linkedinUrl": "", "videoId": "", "visible": true, "order": 2 },
-    { "id": "9a8b7c6d-0000-4000-8000-000000000003", "name": "Demo Student C", "role": "Site Reliability Engineer", "company": "Demo Company", "photo": "", "text": "Placeholder testimonial. The incident simulations felt like a real on-call shift. That practice is what I talked about in my interviews.", "linkedinUrl": "https://www.linkedin.com/in/REPLACE_ME", "videoId": "", "visible": true, "order": 3 },
-    { "id": "9a8b7c6d-0000-4000-8000-000000000004", "name": "Demo Student D", "role": "Software Engineer", "company": "Demo Company", "photo": "", "text": "Placeholder video testimonial.", "linkedinUrl": "", "videoId": "REPLACE_ME", "visible": true, "order": 4 },
-    { "id": "9a8b7c6d-0000-4000-8000-000000000005", "name": "Demo Student E", "role": "Platform Engineer", "company": "Demo Company", "photo": "", "text": "Placeholder video testimonial.", "linkedinUrl": "", "videoId": "REPLACE_ME", "visible": true, "order": 5 }
+    {
+      "id": "9a8b7c6d-0000-4000-8000-000000000001",
+      "name": "Demo Student A",
+      "role": "DevOps Engineer",
+      "company": "Demo Company",
+      "photo": "",
+      "text": "Placeholder testimonial. The project was the turning point for me. In interviews I could walk through the whole pipeline and explain why each piece was there.",
+      "linkedinUrl": "https://www.linkedin.com/in/REPLACE_ME",
+      "videoId": "",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "9a8b7c6d-0000-4000-8000-000000000002",
+      "name": "Demo Student B",
+      "role": "Cloud Engineer",
+      "company": "Demo Company",
+      "photo": "",
+      "text": "Placeholder testimonial. Live classes made the difference. I could stop the trainer and ask why something failed, and we debugged it right there.",
+      "linkedinUrl": "",
+      "videoId": "",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "9a8b7c6d-0000-4000-8000-000000000003",
+      "name": "Demo Student C",
+      "role": "Site Reliability Engineer",
+      "company": "Demo Company",
+      "photo": "",
+      "text": "Placeholder testimonial. The incident simulations felt like a real on-call shift. That practice is what I talked about in my interviews.",
+      "linkedinUrl": "https://www.linkedin.com/in/REPLACE_ME",
+      "videoId": "",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "9a8b7c6d-0000-4000-8000-000000000004",
+      "name": "Demo Student D",
+      "role": "Software Engineer",
+      "company": "Demo Company",
+      "photo": "",
+      "text": "Placeholder video testimonial.",
+      "linkedinUrl": "",
+      "videoId": "REPLACE_ME",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "9a8b7c6d-0000-4000-8000-000000000005",
+      "name": "Demo Student E",
+      "role": "Platform Engineer",
+      "company": "Demo Company",
+      "photo": "",
+      "text": "Placeholder video testimonial.",
+      "linkedinUrl": "",
+      "videoId": "REPLACE_ME",
+      "visible": true,
+      "order": 5
+    }
   ],
   "faq": [
-    { "id": "7e6d5c4b-0000-4000-8000-000000000001", "q": "Do I need prior coding or DevOps experience?", "a": "No. You need to be comfortable with a computer and willing to practise. We start from Linux basics and build up step by step.", "visible": true, "order": 1 },
-    { "id": "7e6d5c4b-0000-4000-8000-000000000002", "q": "Are classes live or recorded?", "a": "Classes are live on weekends. Every class is recorded, so you can rewatch or catch up if you miss one.", "visible": true, "order": 2 },
-    { "id": "7e6d5c4b-0000-4000-8000-000000000003", "q": "Will I need to pay for AWS or Azure?", "a": "Most labs fit within free-tier limits. We set up budgets and alerts in the first week and show you how to tear resources down after each lab.", "visible": true, "order": 3 },
-    { "id": "7e6d5c4b-0000-4000-8000-000000000004", "q": "Do you guarantee a job?", "a": "No, and we think anyone who does is not being honest. We help you build real skills, a portfolio project and interview practice. The rest is your effort.", "visible": true, "order": 4 },
-    { "id": "7e6d5c4b-0000-4000-8000-000000000005", "q": "How do I join or ask a question?", "a": "Join the WhatsApp community or message us directly on WhatsApp. We reply personally, usually within a day.", "visible": true, "order": 5 }
+    {
+      "id": "7e6d5c4b-0000-4000-8000-000000000001",
+      "q": "Do I need prior coding or DevOps experience?",
+      "a": "No. You need to be comfortable with a computer and willing to practise. We start from Linux basics and build up step by step.",
+      "visible": true,
+      "order": 1
+    },
+    {
+      "id": "4fe61729-dceb-58e7-a8b6-215bc3b450b7",
+      "q": "What is RouteGo?",
+      "a": "The project you build all course: an intercity bus-booking platform with 12 services, queues, databases and serverless functions. Each module adds a real layer, from a hardened Linux server to EKS, Terraform, monitoring and incident drills.",
+      "visible": true,
+      "order": 2
+    },
+    {
+      "id": "7e6d5c4b-0000-4000-8000-000000000002",
+      "q": "Are classes live or recorded?",
+      "a": "Live classes run Monday to Friday, 1.5 hours each, with time for questions. Short recorded lessons cover the theory on weekends, so live time goes to hands-on work.",
+      "visible": true,
+      "order": 3
+    },
+    {
+      "id": "7e6d5c4b-0000-4000-8000-000000000003",
+      "q": "Will I need to pay for AWS or Azure?",
+      "a": "Most labs fit within free-tier limits. We set up budgets and alerts in the first week and show you how to tear resources down after each lab.",
+      "visible": true,
+      "order": 4
+    },
+    {
+      "id": "7e6d5c4b-0000-4000-8000-000000000004",
+      "q": "Do you guarantee a job?",
+      "a": "No, and we think anyone who does is not being honest. We help you build real skills, a portfolio project and interview practice. The rest is your effort.",
+      "visible": true,
+      "order": 5
+    },
+    {
+      "id": "7e6d5c4b-0000-4000-8000-000000000005",
+      "q": "How do I join or ask a question?",
+      "a": "Join the WhatsApp community or message us directly on WhatsApp. We reply personally, usually within a day.",
+      "visible": true,
+      "order": 6
+    }
   ],
   "updatedAt": "2026-12-06T00:00:00.000Z"
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NextGen Institute · Live DevOps and Cloud training with a production simulation project</title>
-<meta name="description" content="Live, cohort-based DevOps and Cloud program. Build and run a production-style platform with CI/CD, Docker, Kubernetes, Terraform, AWS and Azure, mentored by a working DevOps engineer.">
+<meta name="description" content="Live, cohort-based DevOps and Cloud program. Build and run RouteGo, a 12-service production platform on AWS, with Linux, CI/CD, Docker, Kubernetes, Terraform and observability, mentored by a working DevOps engineer.">
 <meta name="theme-color" content="#F7FAF9">
 <link rel="canonical" href="__SITE_URL__/">
 <meta property="og:url" content="__SITE_URL__/">
@@ -86,7 +86,7 @@
 
       <div class="hero__visual" aria-hidden="true">
         <div class="dash float float--a">
-          <div class="chrome chrome--dark"><i></i><i></i><i></i><span>prod-sim · ap-south-1</span></div>
+          <div class="chrome chrome--dark"><i></i><i></i><i></i><span>routego · ap-south-1</span></div>
           <div class="dash__body">
             <div class="dash__panel dash__pipe">
               <div class="dash__head"><span>Pipeline <b>#248</b></span><span class="tag tag--ok">main</span></div>
@@ -100,12 +100,12 @@
               <div class="bar"><i></i></div>
             </div>
             <div class="dash__panel dash__pods">
-              <div class="dash__head"><span>kubectl get pods</span><span class="muted">shop</span></div>
+              <div class="dash__head"><span>kubectl get pods</span><span class="muted">routego</span></div>
               <table>
-                <tr><td>cart-6d9f</td><td><span class="dot-ok"></span>Running</td><td>2/2</td></tr>
-                <tr><td>orders-84c1</td><td><span class="dot-ok"></span>Running</td><td>2/2</td></tr>
-                <tr><td>web-5b7a</td><td><span class="dot-ok"></span>Running</td><td>3/3</td></tr>
-                <tr><td>web-9e2f</td><td><span class="dot-new"></span>Creating</td><td>0/3</td></tr>
+                <tr><td>booking-6d9f</td><td><span class="dot-ok"></span>Running</td><td>2/2</td></tr>
+                <tr><td>seat-inv-84c1</td><td><span class="dot-ok"></span>Running</td><td>2/2</td></tr>
+                <tr><td>search-5b7a</td><td><span class="dot-ok"></span>Running</td><td>2/2</td></tr>
+                <tr><td>payment-9e2f</td><td><span class="dot-new"></span>Creating</td><td>0/2</td></tr>
               </table>
             </div>
             <div class="dash__panel dash__metric">
@@ -119,7 +119,7 @@
           </div>
         </div>
         <figure class="trainer-mini float float--b">
-          <img id="hero-trainer-img" src="" alt="" width="64" height="80">
+          <img id="hero-trainer-img" src="" alt="" width="56" height="56">
           <figcaption><b id="hero-trainer-name">Your trainer</b><span id="hero-trainer-role">Working DevOps engineer</span></figcaption>
         </figure>
         <div class="toast float float--c"><span class="toast__i"></span>Deployed <b>v2.4.1</b> to production</div>
@@ -174,9 +174,11 @@
         <h2 id="project-title">Production simulation</h2>
         <p id="project-desc"></p>
       </header>
+      <h3 class="shots__title shots__title--top reveal" id="highlights-title">What you prove in class</h3>
+      <ul class="highlights" id="highlights"></ul>
       <div class="showcase">
         <figure class="frame reveal">
-          <div class="chrome"><i></i><i></i><i></i><span>architecture.png</span></div>
+          <div class="chrome"><i></i><i></i><i></i><span>routego-architecture</span></div>
           <button class="frame__img" type="button" id="arch-btn" aria-label="Enlarge architecture diagram"><img id="arch-img" src="" alt="Architecture diagram of the production simulation project" loading="lazy" width="1600" height="900"></button>
         </figure>
         <figure class="frame reveal" id="demo">
@@ -224,8 +226,8 @@
     <div class="container narrow">
       <header class="sec-head sec-head--center reveal">
         <p class="eyebrow">Curriculum</p>
-        <h2 id="curr-title">Sixteen weeks, one connected platform</h2>
-        <p>Each module adds a layer to the same project, so by the end you understand how everything fits together.</p>
+        <h2 id="curr-title">Six months, one production platform</h2>
+        <p>Every module adds a real layer to RouteGo, from your first hardened Linux server to a capstone you demo live.</p>
       </header>
       <div class="acc reveal" id="curriculum-list"></div>
     </div>
@@ -250,7 +252,7 @@
   <!-- 11. TRAINER -->
   <section class="section section--alt" id="trainer" aria-labelledby="trainer-title" data-section="trainer">
     <div class="container trainer">
-      <div class="trainer__photo reveal"><img id="trainer-photo" src="" alt="" loading="lazy" width="640" height="800"></div>
+      <div class="trainer__photo reveal"><div class="trainer__ring"><img id="trainer-photo" src="" alt="" loading="lazy" width="600" height="600"></div></div>
       <div class="trainer__copy reveal">
         <p class="eyebrow">Meet your trainer</p>
         <h2 id="trainer-title"></h2>
@@ -293,7 +295,7 @@
           <a class="btn btn--primary btn--lg" data-wa="community" href="#" target="_blank" rel="noopener"><span class="i" data-icon="message-circle"></span>Join the community</a>
         </div>
         <div class="chat" aria-hidden="true">
-          <div class="chat__msg"><b>Trainer</b>Saturday's class covers Helm. Bring your cluster up before 7 PM.</div>
+          <div class="chat__msg"><b>Trainer</b>Tonight's class covers Helm. Bring your kind cluster up before 7 PM.</div>
           <div class="chat__msg chat__msg--me">My pod is stuck in CrashLoopBackOff. Can someone take a look?</div>
           <div class="chat__msg"><b>Student</b>Check <code>kubectl logs --previous</code>. The env var name has a typo.</div>
           <div class="chat__msg chat__msg--me">That was it, thanks!</div>

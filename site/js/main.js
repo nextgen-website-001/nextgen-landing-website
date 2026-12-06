@@ -13,9 +13,12 @@ const fillIcons = (root = document) => root.querySelectorAll('.i[data-icon]').fo
   if (!el.firstElementChild) el.innerHTML = icon(el.dataset.icon);
 });
 
+// Tools taught in the core syllabus (RouteGo Project Planning.xlsx).
 const TOOLS = [
-  ['AWS', 'cloud'], ['Azure', 'cloud'], ['Kubernetes', 'hexagon'], ['Terraform', 'layers'], ['Docker', 'box'],
-  ['Jenkins', 'wrench'], ['GitHub Actions', 'github'], ['Prometheus', 'gauge'], ['Grafana', 'chart-line'], ['Linux', 'terminal'],
+  ['Linux', 'terminal'], ['AWS', 'cloud'], ['Docker', 'box'], ['Kubernetes', 'hexagon'], ['Helm', 'layers'],
+  ['Terraform', 'layers'], ['GitHub Actions', 'github'], ['Jenkins', 'wrench'], ['Argo CD', 'git-branch'],
+  ['Ansible', 'workflow'], ['Python', 'code'], ['SonarQube', 'shield-check'], ['Trivy', 'shield-check'],
+  ['Prometheus', 'gauge'], ['Grafana', 'chart-line'], ['OpenTelemetry', 'activity'],
 ];
 
 const IST = 'Asia/Kolkata';
@@ -91,7 +94,7 @@ function renderFeatures(features) {
         <div class="mini-arch"><span>${icon('git-branch')}Git</span><span>${icon('workflow')}CI/CD</span><span>${icon('hexagon')}EKS</span><span>${icon('chart-line')}Grafana</span></div>
         <ul class="mini-log">
           <li><span class="lv"></span><time>19:02</time><span>deploy v2.4.1 rolled out, 6/6 pods ready</span></li>
-          <li><span class="lv lv--warn"></span><time>19:14</time><span>alert: cart p95 latency above 400 ms</span></li>
+          <li><span class="lv lv--warn"></span><time>19:14</time><span>alert: booking p95 latency above 400 ms</span></li>
           <li><span class="lv"></span><time>19:28</time><span>incident #12 resolved, postmortem drafted</span></li>
         </ul></div>` : '';
     return `<article class="card ${cls}"><span class="bento__icon">${icon(f.icon)}</span>
@@ -104,6 +107,10 @@ function renderProject(p) {
   if (!p) return hideSection('project');
   if (p.title) $('project-title').textContent = p.title;
   $('project-desc').textContent = p.description || '';
+  const hl = visibleSorted(p.highlights).filter((h) => h.title);
+  $('highlights').innerHTML = hl.map((h) => `<li class="hl"><span class="hl__i">${icon('check')}</span><div><h4>${esc(h.title)}</h4><p>${esc(h.text || '')}</p></div></li>`).join('');
+  if (!hl.length) { $('highlights').hidden = true; $('highlights-title').hidden = true; }
+  else stagger($('highlights'), 60);
   const arch = cleanUrl(p.architectureImage);
   if (arch) $('arch-img').src = arch; else $('arch-btn').closest('figure').hidden = true;
   $('demo-video').innerHTML = ytFacade(p.demoVideoId, `${p.title || 'Project'} demo`);
@@ -162,8 +169,11 @@ function renderCurriculum(list) {
   if (!mods.length) return hideSection('curriculum');
   $('curriculum-list').innerHTML = mods.map((m, i) => {
     const topics = (m.topics || []).filter(Boolean);
-    const head = `<span class="acc__num">M${esc(m.module || String(i + 1).padStart(2, '0'))}</span><span class="acc__title">${esc(m.title)}</span><span class="acc__count">${topics.length} topics</span>`;
-    const body = `<ul class="topics">${topics.map((t) => `<li>${icon('check')}<span>${esc(t)}</span></li>`).join('')}</ul>`;
+    const head = `<span class="acc__num">M${esc(m.module || String(i + 1).padStart(2, '0'))}</span><span class="acc__title">${esc(m.title)}</span><span class="acc__count">${topics.length} ${topics.length === 1 ? 'session' : 'sessions'}</span>`;
+    const intro = (m.outcome || m.milestone) ? `<div class="mod-intro">
+        ${m.outcome ? `<p class="mod-out">${esc(m.outcome)}</p>` : ''}
+        ${m.milestone ? `<p class="mod-ms"><span class="mod-ms__tag">RouteGo milestone</span>${esc(m.milestone)}</p>` : ''}</div>` : '';
+    const body = `${intro}<ul class="topics">${topics.map((t) => `<li>${icon('check')}<span>${esc(t)}</span></li>`).join('')}</ul>`;
     return accordionItem(`mod-${i}`, head, body, i === 0);
   }).join('');
 }
