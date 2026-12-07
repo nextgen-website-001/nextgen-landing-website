@@ -5,8 +5,11 @@ import config from './config.js';
 export async function loadContent() {
   const params = new URLSearchParams(location.search);
   if (params.get('preview') === '1') {
-    const token = sessionStorage.getItem('ng_id_token');
-    if (token && config.apiUrl) {
+    // Set by /admin after sign-in. The admin opens the preview with window.open,
+    // which copies sessionStorage into the new tab.
+    const token = sessionStorage.getItem('ng_access_token');
+    const fresh = Number(sessionStorage.getItem('ng_expires_at')) > Date.now();
+    if (token && fresh && config.apiUrl) {
       try {
         const r = await fetch(`${config.apiUrl.replace(/\/$/, '')}/content`, {
           headers: { Authorization: `Bearer ${token}` },

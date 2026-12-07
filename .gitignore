@@ -11,3 +11,6 @@ backend.hcl
 .terraform.lock.hcl.bak
 infra/bootstrap/terraform.tfstate*
 dist/
+
+# Lambda zip built by terraform
+.build/

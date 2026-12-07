@@ -4,6 +4,8 @@
   "description": "NextGen Institute landing page + serverless admin panel",
   "scripts": {
     "content": "mkdir -p site/content && cp seed/content.json site/content/content.json",
-    "dev": "npm run content && npx -y serve site -l 3000"
+    "dev": "npm run content && npx -y serve site -l 3000",
+    "dev:admin": "scripts/dev-admin.sh",
+    "test": "cd lambda/admin-api && npm test"
   }
 }

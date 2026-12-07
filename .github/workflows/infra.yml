@@ -49,8 +49,19 @@ jobs:
         run: terraform fmt -check -recursive ../..
 
       - name: Module tests (offline, mocked provider)
-        working-directory: infra/modules/static-site
-        run: terraform init -backend=false && terraform test
+        working-directory: infra/modules
+        run: |
+          for m in static-site auth admin-api; do
+            (cd "$m" && terraform init -backend=false -input=false >/dev/null && terraform test)
+          done
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Lambda unit tests
+        working-directory: lambda/admin-api
+        run: npm test
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:

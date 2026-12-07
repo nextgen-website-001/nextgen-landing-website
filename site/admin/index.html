@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Admin · NextGen Institute</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <link rel="modulepreload" href="/js/config.js">
+  <link rel="modulepreload" href="/js/icons.js">
+  <link rel="modulepreload" href="/admin/js/auth.js">
+  <link rel="modulepreload" href="/admin/js/api.js">
+  <link rel="modulepreload" href="/admin/js/forms.js">
+  <link rel="modulepreload" href="/admin/js/sections.js">
+  <link rel="modulepreload" href="/admin/js/image.js">
+  <script type="module" src="/admin/js/app.js"></script>
+</head>
+<body>
+  <div class="screen" id="screen-loading" role="status">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Loading…</p>
+  </div>
+
+  <div class="screen" id="screen-login" hidden>
+    <div class="login">
+      <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">N</span><span>NextGen <b>Institute</b></span></a>
+      <h1>Admin panel</h1>
+      <p class="login__lead">Manage the videos, testimonials, batch details, FAQ and everything else on the public site.</p>
+      <p class="login__msg" id="login-msg" role="alert" hidden></p>
+      <button class="btn btn--primary btn--block" id="btn-signin" type="button">Sign in</button>
+      <button class="btn btn--ghost btn--block" id="btn-switch" type="button" hidden>Sign out and use another account</button>
+      <p class="login__foot">Accounts are created by the site owner. There is no public sign-up.</p>
+    </div>
+  </div>
+
+  <div class="shell" id="shell" hidden>
+    <header class="topbar">
+      <a class="brand" href="/" target="_blank" rel="noopener"><span class="brand__mark" aria-hidden="true">N</span><span>NextGen <b>admin</b></span></a>
+      <div class="status" id="status" data-kind="live">
+        <span class="status__dot" aria-hidden="true"></span>
+        <span id="status-text" role="status">Published</span>
+      </div>
+      <div class="topbar__actions">
+        <button class="btn btn--ghost" id="btn-preview" type="button" title="Save the draft and open the site in preview mode">Preview</button>
+        <button class="btn" id="btn-save" type="button" title="Save draft (Ctrl/Cmd + S)">Save draft</button>
+        <button class="btn btn--primary" id="btn-publish" type="button">Publish</button>
+      </div>
+      <button class="btn btn--ghost btn--sm only-narrow" id="btn-signout-top" type="button">Sign out</button>
+    </header>
+
+    <nav class="sidebar" aria-label="Sections">
+      <ul id="nav"></ul>
+      <div class="sidebar__foot">
+        <p class="muted" id="published-at"></p>
+        <p class="user"><span id="user-email"></span></p>
+        <button class="btn btn--ghost btn--sm" id="btn-signout" type="button">Sign out</button>
+      </div>
+    </nav>
+
+    <main class="main" id="main" tabindex="-1">
+      <h1 class="main__title" id="section-title"></h1>
+      <div class="errors" id="errors" tabindex="-1" role="alert" hidden></div>
+      <div id="section-body"></div>
+    </main>
+  </div>
+
+  <datalist id="dl-categories"></datalist>
+
+  <dialog id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-msg">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-msg"></p>
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" id="dialog-cancel" value="cancel">Cancel</button>
+        <button class="btn btn--primary" id="dialog-ok" value="ok">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts"></div>
+  <div class="visually-hidden" id="sr-live" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "nextgen-admin-api",
+  "private": true,
+  "type": "module",
+  "description": "Admin API Lambda (Node.js 22.x). No dependencies: the AWS SDK v3 comes with the runtime.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

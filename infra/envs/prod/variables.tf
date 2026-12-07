@@ -29,3 +29,15 @@ variable "local_dev_origins" {
   type        = list(string)
   default     = ["http://localhost:3000"]
 }
+
+variable "admin_site_origins" {
+  description = "Site origins allowed to call the admin API, e.g. the CloudFront URL when no custom domain is set."
+  type        = list(string)
+  default     = []
+}
+
+variable "admin_mfa_required" {
+  description = "Require an authenticator app (TOTP) for admin sign-in."
+  type        = bool
+  default     = true
+}

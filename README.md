@@ -2,12 +2,14 @@
 
 Public landing page + serverless admin panel. Static site on S3 + CloudFront; content in `content/content.json`.
 
-> Work in progress. Phases 1–2 (public site, static hosting infra, site deploy) are done. Admin panel and the full README come in Phases 3–4.
+> Work in progress. Phases 1–3 (public site, hosting, admin panel) are done. Hardening and the full README come in Phase 4.
 
 ## Local development
 
 ```bash
-npm run dev        # copies seed/content.json -> site/content/ and serves site/ on http://localhost:3000
+npm run dev        # public site: copies seed/content.json -> site/content/ and serves site/ on http://localhost:3000
+npm run dev:admin  # admin panel against the real AWS backend (needs AWS credentials): http://localhost:3000/admin/
+npm test           # Lambda unit tests (no dependencies, node --test)
 ```
 
 - `site/` – public site (plain HTML/CSS/JS, no build step). Design tokens live in the `:root` block of `site/css/styles.css`.
@@ -80,3 +82,40 @@ Set `domain_name` (and optionally `alternate_domain_names`, `hosted_zone_name`) 
 ```bash
 cd infra/modules/static-site && terraform init -backend=false && terraform test   # offline, mocked AWS
 ```
+
+## Admin panel (Phase 3)
+
+```
+lambda/admin-api/src/     one router Lambda (Node.js 22.x, AWS SDK v3 from the runtime, no npm dependencies)
+  app.mjs                 routes, group check, draft/publish logic
+  schema.mjs              strict content.json validator (unknown fields rejected, size limits)
+  presign.mjs             S3 presigned POST (SigV4)
+infra/modules/auth/       Cognito user pool (no self sign-up, TOTP MFA), managed login v2, app client (code + PKCE), admin API scope
+infra/modules/admin-api/  HTTP API + JWT authorizer, Lambda, least-privilege role, 30-day logs
+site/admin/               admin UI (plain HTML/CSS/JS modules, noindex)
+```
+
+**How it works**
+
+| Route | What it does |
+|---|---|
+| `GET /content` | Returns `content/draft.json`, or `content/content.json` if there is no draft. `ETag` header = draft version. |
+| `PUT /content` | Validates and saves the draft. Sends `If-Match` (or `If-None-Match: *`), so two tabs cannot silently overwrite each other (412). |
+| `POST /publish` | Copies the draft to `content/content.json`, sets `updatedAt`, invalidates `/content/content.json`. |
+| `POST /upload-url` | Presigned POST for `media/{uuid}.{ext}`: JPEG/PNG/WebP only, max 2 MB, enforced by S3. |
+
+Every route needs a Cognito access token with the `admin-api/content` scope (checked by API Gateway) and membership of the `admins` group (checked by the Lambda). The Lambda can only get/put `content/*` and `media/*` and invalidate this distribution.
+
+The UI resizes images to 1600 px and converts them to WebP in the browser before upload. **Preview** saves the draft and opens `/?preview=1` in a new tab, which reads the draft through the API (only with a valid admin session; otherwise it shows the published content).
+
+**Create an admin user** (there is no public sign-up):
+```bash
+AWS_PROFILE=nextgen scripts/create-admin.sh you@example.com
+```
+Cognito emails a temporary password. At `/admin/`, sign in, set a new password and scan the QR code with an authenticator app (MFA is required; set `admin_mfa_required = false` in `terraform.tfvars` to make it optional).
+
+**Deploying changes**
+- Admin UI (`site/admin/**`): the `site` workflow on push to `main`. `js/config.js` is generated from Terraform outputs.
+- Lambda code or infrastructure: Terraform zips `lambda/admin-api/src` during plan, so run the `infra` workflow (plan on a PR, then *apply* by manual dispatch) or `terraform apply` locally.
+
+**CORS without a custom domain.** The API's allowed origins cannot be read from the CloudFront distribution inside the same Terraform run (the site's CSP already depends on the API URL, which would be a cycle). With `domain_name` set this is automatic; without it, the CloudFront URL is listed in `admin_site_origins` in `infra/envs/prod/terraform.tfvars`, and a Terraform `check` warns if it is missing.

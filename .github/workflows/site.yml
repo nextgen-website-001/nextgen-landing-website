@@ -53,6 +53,11 @@ jobs:
           echo "BUCKET=$(terraform output -raw site_bucket)" >> "$GITHUB_ENV"
           echo "DIST_ID=$(terraform output -raw distribution_id)" >> "$GITHUB_ENV"
           echo "SITE_URL=$(terraform output -raw site_url)" >> "$GITHUB_ENV"
+          # Admin panel settings, written into js/config.js by the build.
+          echo "API_URL=$(terraform output -raw admin_api_url)" >> "$GITHUB_ENV"
+          echo "COGNITO_DOMAIN=$(terraform output -raw cognito_domain)" >> "$GITHUB_ENV"
+          echo "COGNITO_CLIENT_ID=$(terraform output -raw cognito_client_id)" >> "$GITHUB_ENV"
+          echo "ADMIN_SCOPE=$(terraform output -raw admin_scope)" >> "$GITHUB_ENV"
 
       - name: Build
         run: scripts/build-site.sh "$SITE_URL"
@@ -61,8 +66,14 @@ jobs:
         # Browsers: 1 hour. CloudFront: 1 day (s-maxage), refreshed by the invalidation below.
         run: |
           aws s3 sync dist/ "s3://$BUCKET/" \
-            --exclude "content/*" --exclude "media/*" --exclude "*.html" \
+            --exclude "content/*" --exclude "media/*" --exclude "*.html" --exclude "admin/*" \
             --cache-control "public, max-age=3600, s-maxage=86400"
+
+      - name: Upload admin panel
+        # Short cache so the admin's HTML and JS modules always change together.
+        run: |
+          aws s3 sync dist/admin/ "s3://$BUCKET/admin/" --exclude "*.html" \
+            --cache-control "public, max-age=300"
 
       - name: Upload HTML
         run: |
@@ -84,6 +95,6 @@ jobs:
           # Wildcards are only allowed at the end of a path, so list HTML files explicitly.
           PATHS=$(cd dist && find . -name '*.html' | sed 's|^\.||' | tr '\n' ' ')
           aws cloudfront create-invalidation --distribution-id "$DIST_ID" \
-            --paths "/" "/admin/" $PATHS "/css/*" "/js/*" "/img/*" "/robots.txt" "/sitemap.xml" \
+            --paths "/" "/admin/" $PATHS "/admin/*" "/css/*" "/js/*" "/img/*" "/robots.txt" "/sitemap.xml" \
             --query 'Invalidation.Id' --output text
           echo "Deployed to $SITE_URL" >> "$GITHUB_STEP_SUMMARY"
