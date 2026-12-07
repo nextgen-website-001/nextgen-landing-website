@@ -1,4 +1,7 @@
-// CloudFront Function (viewer-request): directory URLs -> index.html
+// CloudFront Function (viewer-request):
+//   /admin        -> 301 /admin/
+//   /dir/         -> /dir/index.html
+//   /videos       -> /videos.html   (clean URLs for top-level pages)
 function handler(event) {
   var request = event.request;
   var uri = request.uri;
@@ -7,6 +10,8 @@ function handler(event) {
   }
   if (uri.endsWith('/')) {
     request.uri = uri + 'index.html';
+  } else if (uri.lastIndexOf('.') < uri.lastIndexOf('/') && uri.split('/').length === 2) {
+    request.uri = uri + '.html';
   }
   return request;
 }

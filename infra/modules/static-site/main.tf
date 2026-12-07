@@ -106,6 +106,17 @@ data "aws_iam_policy_document" "bucket" {
       values   = [aws_cloudfront_distribution.site.arn]
     }
   }
+  # Unpublished drafts are only for the admin API (its Lambda role is unaffected).
+  statement {
+    sid       = "DenyCloudFrontDrafts"
+    effect    = "Deny"
+    actions   = ["s3:GetObject"]
+    resources = ["${aws_s3_bucket.site.arn}/content/draft.json"]
+    principals {
+      type        = "Service"
+      identifiers = ["cloudfront.amazonaws.com"]
+    }
+  }
   statement {
     sid       = "DenyInsecureTransport"
     effect    = "Deny"

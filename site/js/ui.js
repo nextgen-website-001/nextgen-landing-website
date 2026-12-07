@@ -1,5 +1,11 @@
 import { icon } from './icons.js';
 
+// Web fonts load as media="print" (non-blocking) and are switched on here.
+document.querySelectorAll('link[data-async-css]').forEach((l) => {
+  const on = () => { l.media = 'all'; };
+  if (l.sheet) on(); else l.addEventListener('load', on, { once: true });
+});
+
 export const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };

@@ -74,3 +74,13 @@ check "admin_cors_includes_site" {
     error_message = "The admin API will reject the site (CORS): add \"${module.static_site.site_url}\" to admin_site_origins in terraform.tfvars and apply again."
   }
 }
+
+module "monitoring" {
+  source = "../../modules/monitoring"
+
+  project              = var.project
+  alert_email          = var.alert_email
+  monthly_budget_usd   = var.monthly_budget_usd
+  lambda_function_name = module.admin_api.function_name
+  api_id               = module.admin_api.api_id
+}

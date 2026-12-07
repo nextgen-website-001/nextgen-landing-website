@@ -244,6 +244,30 @@ data "aws_iam_policy_document" "deploy" {
     resources = ["*"]
   }
   statement {
+    sid = "Alerts"
+    actions = [
+      "sns:CreateTopic", "sns:DeleteTopic", "sns:GetTopicAttributes", "sns:SetTopicAttributes",
+      "sns:Subscribe", "sns:Unsubscribe", "sns:GetSubscriptionAttributes", "sns:SetSubscriptionAttributes",
+      "sns:ListSubscriptionsByTopic", "sns:TagResource", "sns:UntagResource", "sns:ListTagsForResource",
+    ]
+    resources = ["arn:aws:sns:${var.region}:${local.account_id}:${var.project}-*"]
+  }
+  statement {
+    sid       = "Alarms"
+    actions   = ["cloudwatch:PutMetricAlarm", "cloudwatch:DeleteAlarms", "cloudwatch:TagResource", "cloudwatch:UntagResource", "cloudwatch:ListTagsForResource"]
+    resources = ["arn:aws:cloudwatch:${var.region}:${local.account_id}:alarm:${var.project}-*"]
+  }
+  statement {
+    sid       = "AlarmsDescribe"
+    actions   = ["cloudwatch:DescribeAlarms"]
+    resources = ["*"]
+  }
+  statement {
+    sid       = "Budget"
+    actions   = ["budgets:ViewBudget", "budgets:ModifyBudget", "budgets:TagResource", "budgets:UntagResource", "budgets:ListTagsForResource"]
+    resources = ["arn:aws:budgets::${local.account_id}:budget/${var.project}-*"]
+  }
+  statement {
     sid       = "Identity"
     actions   = ["sts:GetCallerIdentity"]
     resources = ["*"]

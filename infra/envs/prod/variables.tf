@@ -41,3 +41,16 @@ variable "admin_mfa_required" {
   type        = bool
   default     = true
 }
+
+variable "alert_email" {
+  description = "Email for budget and error alerts. Not stored in the repo: set TF_VAR_alert_email locally; CI reads the ALERT_EMAIL secret."
+  type        = string
+  default     = ""
+  sensitive   = true
+}
+
+variable "monthly_budget_usd" {
+  description = "Monthly AWS budget; you are emailed at 80% of actual and 100% of forecast spend."
+  type        = number
+  default     = 5
+}

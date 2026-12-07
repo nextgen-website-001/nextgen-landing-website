@@ -30,6 +30,8 @@ env:
   TF_INPUT: "false"
   AWS_REGION: ap-south-1
   WORKDIR: infra/envs/prod
+  # Alert email lives in a repository secret, never in the (public) repo or logs.
+  TF_VAR_alert_email: ${{ secrets.ALERT_EMAIL }}
 
 jobs:
   plan:
@@ -39,9 +41,9 @@ jobs:
       run:
         working-directory: ${{ env.WORKDIR }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
           terraform_version: "~1.10"
 
@@ -51,11 +53,11 @@ jobs:
       - name: Module tests (offline, mocked provider)
         working-directory: infra/modules
         run: |
-          for m in static-site auth admin-api; do
+          for m in static-site auth admin-api monitoring; do
             (cd "$m" && terraform init -backend=false -input=false >/dev/null && terraform test)
           done
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
 
@@ -63,7 +65,7 @@ jobs:
         working-directory: lambda/admin-api
         run: npm test
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
           role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
@@ -99,13 +101,13 @@ jobs:
       run:
         working-directory: ${{ env.WORKDIR }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
           terraform_version: "~1.10"
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
@@ -119,6 +121,14 @@ jobs:
           use_lockfile = true
           encrypt      = true
           EOT
+
+      - name: Require the ALERT_EMAIL secret
+        # Without it, apply would remove the budget and error-alert emails.
+        run: |
+          if [ -z "$TF_VAR_alert_email" ]; then
+            echo "::error::Set the ALERT_EMAIL repository secret (Settings > Secrets and variables > Actions) before applying."
+            exit 1
+          fi
 
       - run: terraform init -backend-config=backend.hcl
       - run: terraform apply -auto-approve
