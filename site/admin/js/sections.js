@@ -26,6 +26,10 @@ export const SECTIONS = [
       },
       { title: 'Social links', desc: 'Leave a link empty to hide its icon.', fields: [url('site.social.youtube', 'YouTube'), url('site.social.linkedin', 'LinkedIn'), url('site.social.instagram', 'Instagram')] },
       {
+        title: 'Pop-up updates', desc: 'A small card in the bottom-left corner on desktop. It only shows real items: student stories with a LinkedIn link, the next batch while its start date is ahead, and the sample class once its video is set.',
+        fields: [sw('site.showPopups', 'Show pop-up updates', { defaultOn: true })],
+      },
+      {
         title: 'Announcement bar', desc: 'The thin bar at the very top of every page. Visitors can dismiss it; changing the text shows it to them again.',
         fields: [sw('announcement.enabled', 'Show the announcement bar'), text('announcement.text', 'Text', { max: 160, wide: true })],
       },

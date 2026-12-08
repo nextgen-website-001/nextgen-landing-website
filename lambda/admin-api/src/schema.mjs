@@ -97,6 +97,7 @@ export const contentSchema = obj({
     whatsappCommunityUrl: url(),
     whatsappChatUrl: url(),
     social: obj({ 'youtube?': url(), 'linkedin?': url(), 'instagram?': url() }),
+    'showPopups?': bool,
   }),
   announcement: obj({ enabled: bool, text: str(160) }),
   hero: obj({ headline: str(140, { min: 1 }), subheadline: str(400), trainerImage: url() }),

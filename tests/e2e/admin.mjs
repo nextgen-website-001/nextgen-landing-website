@@ -329,4 +329,19 @@ const nav = (p, name) => p.getByRole('navigation', { name: 'Sections' }).getByRo
   await ctx.close();
 }
 
+// ---------------------------------------------------------------- pop-up switch
+{
+  // Content saved before the switch existed has no site.showPopups: it reads as on.
+  const had = seed.site.showPopups; delete seed.site.showPopups;
+  const { p, s, ctx } = await open();
+  const sw = p.getByRole('switch', { name: 'Show pop-up updates' });
+  ok(await sw.isChecked(), 'pop-up switch defaults to on when the field is missing');
+  await sw.uncheck();
+  await p.locator('#btn-save').click();
+  await p.waitForFunction(() => document.querySelector('#status-text').textContent === 'Draft saved, not published');
+  ok(s.draft.site.showPopups === false, 'turning the switch off saves site.showPopups = false');
+  seed.site.showPopups = had;
+  await ctx.close();
+}
+
 await b.close();

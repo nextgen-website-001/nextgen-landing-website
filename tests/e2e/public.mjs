@@ -75,4 +75,61 @@ ok((await p.locator('.vcard').count()) === k8s, `videos filter by category (${k8
 p = await page();
 await p.click('.announce__close'); await p.reload({ waitUntil: 'networkidle' });
 ok(!(await p.isVisible('#announce')), 'announcement dismissal persists');
+// 12. Pop-up updates: real items only, fake clock so timers run instantly
+async function clockPage(opts = {}, mutate) {
+  const ctx = await b.newContext({ viewport: { width: opts.w || 1280, height: 900 }, reducedMotion: opts.rm || 'no-preference' });
+  const p = await ctx.newPage(); const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  await p.clock.install();
+  await p.route('**/content/content.json', r => r.fulfill({ json: (mutate || ((d) => d))(base(structuredClone(seed))) }));
+  await p.goto(B + '/', { waitUntil: 'networkidle' });
+  p.errs = errs; return p;
+}
+// Collect every pop-up shown over `ms` of page time.
+async function popups(p, ms = 120000) {
+  const seen = [];
+  for (let t = 0; t < ms; t += 1000) {
+    await p.clock.runFor(1000);
+    const txt = await p.evaluate(() => { const n = document.querySelector('.nudge.is-on'); return n && !n.hidden ? n.textContent.trim().replace(/\s+/g, ' ') : null; });
+    if (txt && seen[seen.length - 1] !== txt) seen.push(txt);
+  }
+  return seen;
+}
+const realLi = (d) => { d.testimonials[0].linkedinUrl = 'https://www.linkedin.com/in/real-student-123'; d.testimonials[0].visible = true; d.sampleClass.videoId = 'M7lc1UVf-VE'; return d; };
+p = await clockPage();
+let seen = await popups(p);
+ok(seen.length === 1 && seen[0].startsWith('Next batch'), `placeholder links and videos never pop up; only the batch does (${JSON.stringify(seen)})`);
+ok(seen.every((s) => !/enrolled|joined|just/i.test(s)), 'no enrollment-style claims in pop-ups');
+p = await clockPage({}, realLi);
+seen = await popups(p);
+const story = seed.testimonials[0].name;
+ok(seen.some((s) => s.includes('verified on LinkedIn') && s.includes(story)), `story with a real LinkedIn link pops up (${story})`);
+ok(seen.some((s) => s.startsWith('Free sample class')), 'sample class pops up once its video is set');
+ok(seen.length === new Set(seen).size, 'each item shows at most once per visit');
+await p.close();
+p = await clockPage({}, (d) => { d.batch.startDate = '2020-01-01T19:00:00+05:30'; return d; });
+seen = await popups(p, 60000);
+ok(seen.length === 0, 'past batch and no real items: no pop-up at all');
+p = await clockPage({}, (d) => { realLi(d); d.site.showPopups = false; return d; });
+ok((await popups(p, 30000)).length === 0, 'admin switch site.showPopups=false turns pop-ups off');
+p = await clockPage({ w: 390 }, realLi);
+ok((await popups(p, 30000)).length === 0, 'no pop-ups on phones');
+p = await clockPage({}, realLi);
+await p.clock.runFor(10000);
+await p.click('.nudge__x');
+ok((await p.locator('.nudge').count()) === 0, 'dismiss removes the pop-up');
+await p.reload({ waitUntil: 'networkidle' });
+ok((await popups(p, 40000)).length === 0, 'dismissal holds for the session');
+ok(p.errs.length === 0, `no page errors with pop-ups (${p.errs.join(' | ')})`);
+// 13. Motion: live dashboard and log, off with reduced motion
+p = await clockPage({}, realLi);
+const build0 = await p.textContent('.dash__pipe .dash__head b');
+await p.clock.runFor(12000);
+ok(await p.evaluate(() => document.querySelector('.hero .dash').classList.contains('is-live')), 'hero dashboard animates');
+ok((await p.textContent('.dash__pipe .dash__head b')) !== build0, 'pipeline run number advances');
+ok((await p.locator('.mini-log li').count()) === 3, 'incident log keeps three lines while it rolls');
+ok(p.errs.length === 0, `no page errors from motion (${p.errs.join(' | ')})`);
+p = await clockPage({ rm: 'reduce' }, realLi);
+await p.clock.runFor(12000);
+ok(!(await p.evaluate(() => document.querySelector('.hero .dash').classList.contains('is-live'))) && (await p.locator('.rail').count()) === 0, 'reduced motion: no dashboard loop, no rail');
 await b.close();

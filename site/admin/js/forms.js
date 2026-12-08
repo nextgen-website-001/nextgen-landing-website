@@ -147,7 +147,7 @@ const renderers = {
   },
   switch(def, t, ctx, id) {
     return h('span', { class: 'switch' },
-      h('input', { id, type: 'checkbox', role: 'switch', checked: Boolean(getPath(t, def.key)),
+      h('input', { id, type: 'checkbox', role: 'switch', checked: def.defaultOn ? getPath(t, def.key) !== false : Boolean(getPath(t, def.key)),
         onchange: (e) => { setPath(t, def.key, e.target.checked); ctx.changed(); } }),
       h('span', { class: 'switch__track', 'aria-hidden': 'true' }));
   },

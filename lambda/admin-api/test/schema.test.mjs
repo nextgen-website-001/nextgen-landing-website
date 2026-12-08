@@ -84,3 +84,10 @@ test('upload requests', () => {
   assert.equal(validateUpload({ contentType: 'image/png', size: 2 * 1024 * 1024 + 1 }).length, 1);
   assert.equal(validateUpload({ contentType: 'image/png', size: 10, key: 'x' }).length, 1);
 });
+
+test('site.showPopups is optional and must be a boolean', () => {
+  const c = seed(); delete c.site.showPopups;
+  assert.deepEqual(paths(validateContent(c)), []);
+  c.site.showPopups = 'yes';
+  assert.deepEqual(paths(validateContent(c)), ['site.showPopups: must be true or false']);
+});

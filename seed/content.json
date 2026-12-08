@@ -9,7 +9,8 @@
       "youtube": "https://www.youtube.com/@REPLACE_ME",
       "linkedin": "https://www.linkedin.com/in/REPLACE_ME",
       "instagram": "https://www.instagram.com/REPLACE_ME"
-    }
+    },
+    "showPopups": true
   },
   "announcement": {
     "enabled": true,

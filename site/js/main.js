@@ -1,6 +1,8 @@
 import { icon } from './icons.js';
 import { loadContent } from './content.js';
 import config from './config.js';
+import { initMotion } from './motion.js';
+import { initNudges } from './nudge.js';
 import {
   esc, safeUrl, cleanUrl, visibleSorted, initials, ytFacade, initYouTube, reveal, stagger, countUp,
   initNav, initAccordions, accordionItem, initLightbox, setWhatsAppLinks, renderSocial,
@@ -285,6 +287,8 @@ async function boot() {
   document.body.classList.add('ready');
   reveal();
   countUp();
+  initMotion();
+  try { initNudges(data); } catch (e) { console.warn('Pop-ups failed:', e); }
 }
 
 boot();

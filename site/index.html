@@ -32,6 +32,8 @@
 <link rel="modulepreload" href="/js/icons.js">
 <link rel="modulepreload" href="/js/content.js">
 <link rel="modulepreload" href="/js/config.js">
+<link rel="modulepreload" href="/js/motion.js">
+<link rel="modulepreload" href="/js/nudge.js">
 <script type="module" src="/js/main.js"></script>
 </head>
 <body class="gate">
@@ -204,7 +206,7 @@
         <div class="batch__main">
           <p class="batch__name" id="batch-name"></p>
           <div class="countdown" id="countdown" hidden>
-            <p class="countdown__label">Classes begin in</p>
+            <p class="countdown__label"><span class="live-dot" aria-hidden="true"></span>Classes begin in</p>
             <div class="countdown__grid" role="timer" aria-live="off">
               <div><b data-cd="d">0</b><span>days</span></div>
               <div><b data-cd="h">0</b><span>hours</span></div>
