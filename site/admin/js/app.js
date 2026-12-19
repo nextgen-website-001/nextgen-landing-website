@@ -1,3 +1,4 @@
+import { starterFor } from './starter.js';
 import config from '../../js/config.js';
 import { configured, handleRedirect, hasSession, signIn, signOut, userEmail, getToken } from './auth.js';
 import { api, ApiError } from './api.js';
@@ -140,6 +141,10 @@ async function load() {
   state.content = normalise(data);
   state.etag = headers.get('etag');
   state.saved = JSON.stringify(state.content);
+  // Sections added after launch arrive pre-filled as unsaved changes to review.
+  const added = ['audience', 'career', 'week'].filter((k) => !state.content[k]);
+  for (const k of added) state.content[k] = starterFor(k);
+  if (added.length) setTimeout(() => toast('New sections were filled in with suggested text: Audience and career, and A week in the course (under Batch). Review them, then save and publish.'), 0);
 
   const stash = sessionStorage.getItem(STASH);
   if (stash) {

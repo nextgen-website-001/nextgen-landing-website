@@ -147,6 +147,118 @@
       "order": 6
     }
   ],
+  "audience": {
+    "forYou": [
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000001",
+        "text": "Support, NOC or helpdesk engineers who want to move into DevOps"
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000002",
+        "text": "Manual or automation testers ready to work on pipelines and infrastructure"
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000003",
+        "text": "Linux or Windows admins who want cloud and Kubernetes on their CV"
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000004",
+        "text": "Developers who want to own deployments and production"
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000005",
+        "text": "Final-year students and freshers who can give 10 to 12 hours a week"
+      }
+    ],
+    "notForYou": [
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000006",
+        "text": "You want a certificate without building anything"
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000007",
+        "text": "You are looking for a job guarantee. Nobody honest can promise one"
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000008",
+        "text": "You cannot give about 10 hours a week for six months"
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000009",
+        "text": "You only want recorded videos. This is a live, hands-on program"
+      }
+    ]
+  },
+  "career": {
+    "intro": "Exactly what we do to help you get the role. Nothing vague.",
+    "note": "We do not promise placement. We promise the work above, for every student.",
+    "items": [
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000010",
+        "icon": "briefcase",
+        "title": "Resume and LinkedIn rewrite",
+        "text": "Two review rounds that turn your RouteGo work into points recruiters understand."
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000011",
+        "icon": "users",
+        "title": "Three mock interviews",
+        "text": "Technical rounds on Linux, AWS, Kubernetes and CI/CD, each with a written scorecard and what to fix."
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000012",
+        "icon": "book-open",
+        "title": "Interview question bank",
+        "text": "Questions mapped to every module, so you always know what you can already answer."
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000013",
+        "icon": "github",
+        "title": "A portfolio you can show",
+        "text": "A public GitHub repo, an architecture diagram, your postmortems and a recorded demo of RouteGo."
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000014",
+        "icon": "message-circle",
+        "title": "Job-search support after the course",
+        "text": "Weekly calls for eight weeks: applications, referrals when we have them, and offer negotiation."
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000015",
+        "icon": "award",
+        "title": "Certification prep",
+        "text": "Focused sessions for AWS Solutions Architect Associate and CKA after the matching modules."
+      }
+    ]
+  },
+  "week": {
+    "items": [
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000016",
+        "day": "Mon to Thu",
+        "title": "Live class, 7:00 to 8:30 PM",
+        "text": "Concept first, then a live demo on RouteGo, then you try it while the trainer watches."
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000017",
+        "day": "Fri",
+        "title": "Live lab review and doubts",
+        "text": "Walk through your work, fix what broke and ask anything."
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000018",
+        "day": "Sat",
+        "title": "Recorded lesson and guided lab",
+        "text": "A short recorded lesson and a lab that adds this week's layer to your RouteGo."
+      },
+      {
+        "id": "d0a1b2c3-0009-4000-8000-000000000019",
+        "day": "Sun",
+        "title": "Incident drill",
+        "text": "Something breaks on purpose. You find it, fix it and write a short postmortem."
+      }
+    ]
+  },
   "project": {
     "title": "RouteGo: a production bus-booking platform on AWS",
     "description": "RouteGo is an intercity bus-booking platform, like a small redBus, built as 12 services that each own one job and their own data. Operators add buses and schedules, customers search, hold seats for 10 minutes and pay, and admins approve operators and read the audit log. You take it from a Linux server to EKS behind CloudFront, ship every service through a secure pipeline, rebuild it all with Terraform, watch it with Prometheus, Grafana and ELK, then break it on purpose and fix it.",
@@ -258,7 +370,9 @@
       "Capstone: your own production-grade RouteGo",
       "Resume, LinkedIn and mock interviews",
       "Private WhatsApp community"
-    ]
+    ],
+    "emi": "",
+    "refundPolicy": ""
   },
   "curriculum": [
     {

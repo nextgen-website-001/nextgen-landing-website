@@ -32,14 +32,14 @@ ok(await btn.getAttribute('aria-expanded') === 'true', 'accordion opens via keyb
 // 3. Trust: countdown visible for future date, seats shown as fact
 ok(await p.isVisible('#countdown'), 'countdown shown for future start date');
 ok((await p.textContent('#batch-facts')).includes('Capped at 30 students'), 'seat cap shown as plain fact');
-ok(!(await p.textContent('#batch-facts')).includes('Fee'), 'empty fee hidden');
+ok(!(await p.textContent('#batch-facts')).includes('Fee') && !(await p.isVisible('#price')), 'empty fee hidden');
 ok(p.errs.length === 0, 'no console errors: ' + JSON.stringify(p.errs));
 // 4. Past start date -> no countdown/pill; seatsTotal unset -> hidden; stat hidden individually
 p = await page({}, d => { d.batch.startDate = '2020-01-01T10:00:00+05:30'; d.batch.seatsTotal = null; d.batch.fee = '₹25,000'; d.stats[1].visible = false; return d; });
 ok(!(await p.isVisible('#countdown')), 'countdown hidden once start date passed');
 ok(!(await p.isVisible('#hero-pill')), 'hero "next batch" pill hidden once date passed');
 ok(!(await p.textContent('#batch-facts')).includes('Capped'), 'seat cap hidden when seatsTotal unset');
-ok((await p.textContent('#batch-facts')).includes('₹25,000'), 'fee shown when set');
+ok((await p.textContent('#price-fee')) === '₹25,000' && !(await p.textContent('#batch-facts')).includes('₹25,000'), 'fee shown once, in the fee card');
 const shown = seed.stats.filter((x, i) => i !== 1 && x.visible !== false && x.label && x.value).length;
 ok((await p.locator('#hero-stats > div').count()) === shown, 'hidden stat not rendered');
 // 5. Fallback when content.json fails
@@ -132,4 +132,30 @@ ok(p.errs.length === 0, `no page errors from motion (${p.errs.join(' | ')})`);
 p = await clockPage({ rm: 'reduce' }, realLi);
 await p.clock.runFor(12000);
 ok(!(await p.evaluate(() => document.querySelector('.hero .dash').classList.contains('is-live'))) && (await p.locator('.rail').count()) === 0, 'reduced motion: no dashboard loop, no rail');
+// 14. Who it's for, career support, a week in the course, fee card
+p = await page({}, d => { d.batch.fee = '₹45,000'; d.batch.emi = '3 instalments of ₹15,000'; d.batch.refundPolicy = 'Full refund in the first 2 weeks'; return d; });
+ok((await p.locator('#aud-yes li').count()) === seed.audience.forYou.length && (await p.locator('#aud-no li').count()) === seed.audience.notForYou.length, 'who-it-is-for lists render');
+ok((await p.locator('#career-list li').count()) === seed.career.items.length && (await p.textContent('#career-note')).includes(seed.career.note), 'career support cards and note render');
+ok((await p.locator('#week-list li').count()) === seed.week.items.length, 'week timeline renders');
+ok((await p.textContent('#price-emi')) === '3 instalments of ₹15,000' && (await p.textContent('#refund')).includes('Full refund'), 'EMI and refund policy shown');
+ok((await p.locator('#nav-menu a[href="#batch"]').count()) === 1, 'nav links to batch and fee');
+p = await page({}, d => { delete d.audience; delete d.career; delete d.week; delete d.batch.emi; delete d.batch.refundPolicy; return d; });
+ok(await p.evaluate(() => ['audience', 'career', 'week'].every((n) => document.querySelector(`[data-section="${n}"]`).hidden)), 'content without the new sections hides them (older content still works)');
+ok(!(await p.isVisible('#refund')) && p.errs.length === 0, `no refund box or errors without the new fields (${p.errs.join(' | ')})`);
+p = await page({}, d => { d.career.items[0].title = '<img src=x onerror="window.__y=1">'; d.audience.forYou[0].text = '<b>x</b>'; return d; });
+ok(!(await p.evaluate(() => window.__y)) && (await p.textContent('#aud-yes li')).includes('<b>x</b>'), 'new sections escape HTML');
+// 15. Mobile action bar
+p = await page({ w: 390 });
+const barOn = () => p.evaluate(() => getComputedStyle(document.getElementById('mbar')).visibility === 'visible');
+await p.waitForTimeout(400);
+ok(!(await barOn()), 'mobile bar hidden while the hero buttons are on screen');
+await p.evaluate(() => document.getElementById('batch').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(600);
+ok(await barOn(), 'mobile bar appears after scrolling past the hero');
+ok(!(await p.isVisible('.wa-float')), 'floating WhatsApp button steps aside for the bar');
+ok((await p.getAttribute('#mbar [data-wa="community"]', 'href')) === seed.site.whatsappCommunityUrl, 'mobile bar uses the community link');
+await p.evaluate(() => document.getElementById('community').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(600);
+ok(!(await barOn()), 'mobile bar hides over the community section (no duplicate buttons)');
+p = await page({ w: 1280 });
+await p.evaluate(() => document.getElementById('batch').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(400);
+ok((await p.evaluate(() => getComputedStyle(document.getElementById('mbar')).display)) === 'none', 'no mobile bar on desktop');
 await b.close();

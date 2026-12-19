@@ -691,3 +691,85 @@ html.ann-dismissed .announce { display: none; }
 .nudge__x:hover { background: var(--surface-alt); color: var(--ink); }
 .nudge__x .icon { width: 16px; height: 16px; }
 @media print { .nudge { display: none; } }
+
+/* =========================================================
+   Who this is for
+   ========================================================= */
+.fit { display: grid; gap: var(--s3); }
+@media (min-width: 860px) { .fit { grid-template-columns: 1fr 1fr; } }
+.fit__col { border-radius: var(--r-card-lg); padding: clamp(24px, 3vw, 40px); }
+.fit__col h3 { display: flex; align-items: center; gap: 12px; margin-bottom: var(--s2); }
+.fit__badge { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; flex: none; }
+.fit__badge .icon { width: 20px; height: 20px; }
+.fit__col li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); line-height: 1.5; }
+.fit__col li .icon { width: 20px; height: 20px; margin-top: 2px; flex: none; }
+.fit__col--yes { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-2); }
+.fit__col--yes .fit__badge { background: rgba(15,181,154,.12); color: var(--brand-strong); }
+.fit__col--yes li { color: var(--ink); font-weight: 500; }
+.fit__col--yes li .icon { color: var(--brand-strong); }
+.fit__col--no { border: 1px dashed #C9D6D2; }
+.fit__col--no .fit__badge { background: #FDEDEC; color: #C2412D; }
+.fit__col--no li { color: var(--ink-muted); }
+.fit__col--no li .icon { color: #D0634F; }
+
+/* =========================================================
+   Career support
+   ========================================================= */
+.career { display: grid; gap: 16px; }
+@media (min-width: 640px) { .career { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .career { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.career__card { padding: clamp(22px, 2.4vw, 28px); }
+.career__i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--surface-alt); border: 1px solid var(--border); color: var(--brand-strong); margin-bottom: var(--s2); }
+.career__i .icon { width: 22px; height: 22px; }
+.career__card h3 { font-size: 1.125rem; letter-spacing: -0.01em; }
+.career__card p { margin-top: 6px; color: var(--ink-muted); font-size: var(--fs-sm); line-height: 1.6; }
+.career__note { display: flex; align-items: center; gap: 10px; margin-top: var(--s4); font-size: var(--fs-sm); color: var(--ink-muted); }
+.career__note .icon { width: 20px; height: 20px; color: var(--brand-strong); flex: none; }
+
+/* =========================================================
+   Fee card + refund (batch side column)
+   ========================================================= */
+.price { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 18px; background: var(--deep); color: var(--on-deep); }
+.price__k { font: 500 var(--fs-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--on-deep-muted); }
+.price__v { font: 800 clamp(1.9rem, 1.5rem + 1.2vw, 2.4rem)/1.1 var(--font-head); letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums; }
+.price__emi { font-size: var(--fs-sm); color: #5FE3C8; }
+.refund { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); padding: 14px 16px; border-radius: 14px; background: rgba(15,181,154,.08); border: 1px solid rgba(15,181,154,.25); }
+.refund .icon { width: 20px; height: 20px; color: var(--brand-strong); flex: none; margin-top: 1px; }
+
+/* =========================================================
+   A week in the course
+   ========================================================= */
+.week { position: relative; display: grid; gap: 0; list-style: none; padding: 0; }
+.week__item { position: relative; padding: 0 0 28px 40px; }
+.week__item::before { content: ""; position: absolute; left: 9px; top: 22px; bottom: 0; width: 2px; background: var(--border); }
+.week__item:last-child::before { display: none; }
+.week__dot { position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); border: 2px solid var(--brand); box-shadow: 0 0 0 4px rgba(15,181,154,.12); }
+.week__dot::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--brand); }
+.week__day { display: inline-block; font: 600 var(--fs-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--brand-strong); background: rgba(15,181,154,.1); padding: 5px 8px; border-radius: 6px; }
+.week__item h3 { margin-top: 10px; font-size: 1.0625rem; letter-spacing: -0.01em; }
+.week__item p { margin-top: 6px; font-size: var(--fs-sm); line-height: 1.6; color: var(--ink-muted); }
+@media (min-width: 860px) {
+  .week { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 24px; }
+  .week__item { padding: 40px 0 0; }
+  .week__item::before { left: 20px; right: -24px; top: 9px; bottom: auto; width: auto; height: 2px; }
+  .week__dot { top: 0; }
+}
+.week__item.reveal .week__dot { transform: scale(.3); opacity: 0; transition: transform .5s var(--ease), opacity .3s; transition-delay: calc(var(--d, 0ms) + 150ms); }
+.week__item.reveal.in .week__dot { transform: none; opacity: 1; }
+
+/* =========================================================
+   Mobile action bar (phones only)
+   ========================================================= */
+.mbar { display: none; }
+@media (max-width: 719px) {
+  .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px;
+    padding: 10px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--border); box-shadow: 0 -8px 24px -12px rgba(14,27,43,.18);
+    transform: translateY(110%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; }
+  .mbar.is-on { transform: none; visibility: visible; transition: transform .3s var(--ease); }
+  .mbar .btn { min-height: 48px; padding: 10px 12px; font-size: .9375rem; white-space: nowrap; }
+  .mbar .btn--ghost { background: var(--surface); }
+  body.mbar-on .wa-float { opacity: 0; visibility: hidden; transform: translateY(16px); }
+  .wa-float { transition: transform .25s var(--ease), opacity .25s, visibility .25s; }
+}
+@media print { .mbar { display: none; } }

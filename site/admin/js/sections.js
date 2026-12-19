@@ -79,6 +79,31 @@ export const SECTIONS = [
     ],
   },
   {
+    id: 'audience', title: 'Audience and career', icon: 'target', keys: ['audience', 'career'],
+    groups: [
+      {
+        title: 'This is for you if', desc: 'Left column of "Who this is for".',
+        list: { key: 'audience.forYou', noun: 'point', max: 10, summary: (i) => i.text || 'New point', create: () => ({ text: '' }), fields: [area('text', 'Text', { max: 300, rows: 2 })] },
+      },
+      {
+        title: 'This is not for you if', desc: 'Right column. Saying who should not join builds trust and saves you sales calls.',
+        list: { key: 'audience.notForYou', noun: 'point', max: 10, summary: (i) => i.text || 'New point', create: () => ({ text: '' }), fields: [area('text', 'Text', { max: 300, rows: 2 })] },
+      },
+      {
+        title: 'Career support', desc: 'List only support you will really give to every student. These are promises.',
+        fields: [area('career.intro', 'Intro', { max: 300, rows: 2 }), area('career.note', 'Note under the cards', { max: 300, rows: 2 })],
+      },
+      {
+        title: 'Career support cards',
+        list: {
+          key: 'career.items', noun: 'card', max: 12, summary: (c) => c.title || 'New card',
+          create: () => ({ icon: 'briefcase', title: '', text: '' }),
+          fields: [{ type: 'icon', key: 'icon', label: 'Icon' }, text('title', 'Title', { max: 120 }), area('text', 'Text', { max: 300, rows: 3 })],
+        },
+      },
+    ],
+  },
+  {
     id: 'project', title: 'Project and screenshots', icon: 'server', keys: ['project'],
     groups: [
       {
@@ -109,7 +134,7 @@ export const SECTIONS = [
     ],
   },
   {
-    id: 'batch', title: 'Batch', icon: 'calendar', keys: ['batch'],
+    id: 'batch', title: 'Batch', icon: 'calendar', keys: ['batch', 'week'],
     groups: [
       {
         title: 'Next batch', desc: 'The countdown and the "Next batch starts" badge appear only while the start date is in the future, and hide themselves after it.',
@@ -121,9 +146,19 @@ export const SECTIONS = [
           text('batch.mode', 'Mode', { max: 120 }),
           num('batch.durationWeeks', 'Duration (weeks)', { min: 1, max: 520 }),
           num('batch.seatsTotal', 'Seat cap', { min: 1, max: 10000, hint: 'Leave empty to hide. Shown as a plain fact, e.g. "Capped at 30 students".' }),
-          text('batch.fee', 'Fee', { max: 60, hint: 'Leave empty to hide the fee.' }),
+          text('batch.fee', 'Fee', { max: 60, hint: 'Shown large in the batch card, e.g. ₹45,000. Leave empty to hide the fee.' }),
+          text('batch.emi', 'EMI or payment plan', { max: 120, wide: true, hint: 'Optional, e.g. "3 instalments of ₹15,000". Only list plans you really offer.' }),
+          area('batch.refundPolicy', 'Refund policy', { rows: 2, max: 300, hint: 'Optional, e.g. "Full refund if you leave within the first 2 weeks, no questions asked."' }),
           lines('batch.includes', 'What is included', { max: 20 }),
         ],
+      },
+      {
+        title: 'A week in the course', desc: 'The weekly rhythm shown under the batch card. Hide this section by hiding every row.',
+        list: {
+          key: 'week.items', noun: 'row', max: 10, summary: (w) => [w.day, w.title].filter(Boolean).join(' · ') || 'New row',
+          create: () => ({ day: '', title: '', text: '' }),
+          fields: [text('day', 'Day(s)', { max: 40, placeholder: 'Mon to Thu' }), text('title', 'Title', { max: 120 }), area('text', 'Text', { max: 300, rows: 2 })],
+        },
       },
     ],
   },

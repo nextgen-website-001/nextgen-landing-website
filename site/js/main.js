@@ -85,6 +85,36 @@ function renderComparison(c) {
   $('compare-solutions').innerHTML = sols.map((p) => `<li>${icon('circle-check')}<span>${esc(p.text)}</span></li>`).join('');
 }
 
+function renderAudience(a) {
+  const yes = visibleSorted(a?.forYou).filter((i) => i.text), no = visibleSorted(a?.notForYou).filter((i) => i.text);
+  if (!yes.length && !no.length) return hideSection('audience');
+  $('aud-yes').innerHTML = yes.map((p) => `<li>${icon('check')}<span>${esc(p.text)}</span></li>`).join('');
+  $('aud-no').innerHTML = no.map((p) => `<li>${icon('x')}<span>${esc(p.text)}</span></li>`).join('');
+  if (!yes.length) $('aud-yes').closest('.fit__col').hidden = true;
+  if (!no.length) $('aud-no').closest('.fit__col').hidden = true;
+}
+
+function renderCareer(c) {
+  const items = visibleSorted(c?.items).filter((i) => i.title);
+  if (!items.length) return hideSection('career');
+  $('career-intro').textContent = c.intro || '';
+  $('career-list').innerHTML = items.map((i) => `<li class="card career__card"><span class="career__i">${icon(i.icon || 'check')}</span>
+      <h3>${esc(i.title)}</h3><p>${esc(i.text || '')}</p></li>`).join('');
+  stagger($('career-list'), 60);
+  const note = $('career-note');
+  if (c.note) note.lastElementChild.textContent = c.note; else note.hidden = true;
+}
+
+function renderWeek(w) {
+  const items = visibleSorted(w?.items).filter((i) => i.title);
+  if (!items.length) return hideSection('week');
+  const ol = $('week-list');
+  ol.style.setProperty('--n', Math.min(items.length, 7));
+  ol.innerHTML = items.map((i) => `<li class="week__item"><span class="week__dot" aria-hidden="true"></span>
+      <span class="week__day">${esc(i.day || '')}</span><h3>${esc(i.title)}</h3><p>${esc(i.text || '')}</p></li>`).join('');
+  stagger(ol, 90);
+}
+
 function renderFeatures(features) {
   const list = visibleSorted(features);
   if (!list.length) return hideSection('features');
@@ -143,9 +173,17 @@ function renderBatch(b) {
     ['book-open', 'Duration', b.durationWeeks ? `${b.durationWeeks} weeks` : ''],
     ['monitor', 'Mode', b.mode],
     ['users', 'Batch size', b.seatsTotal ? `Capped at ${Number(b.seatsTotal)} students` : ''],
-    ['indian-rupee', 'Fee', b.fee],
   ].filter(([, , v]) => v !== undefined && v !== null && String(v).trim() !== '');
   $('batch-facts').innerHTML = facts.map(([ic, k, v]) => `<li><span class="fi">${icon(ic)}</span><div><span class="facts__k">${esc(k)}</span><span class="facts__v">${esc(v)}</span></div></li>`).join('');
+
+  // Fee card: the price, the payment plan and the refund policy in one place.
+  const fee = String(b.fee || '').trim(), emi = String(b.emi || '').trim(), refund = String(b.refundPolicy || '').trim();
+  if (fee) {
+    $('price').hidden = false;
+    $('price-fee').textContent = fee;
+    if (emi) { $('price-emi').hidden = false; $('price-emi').textContent = emi; }
+  }
+  if (refund) { $('refund').hidden = false; $('refund').lastElementChild.textContent = refund; }
 
   const inc = (b.includes || []).filter(Boolean);
   $('batch-includes').innerHTML = inc.map((t) => `<li>${icon('check')}<span>${esc(t)}</span></li>`).join('');
@@ -238,6 +276,23 @@ function renderFaq(list) {
   $('faq-list').innerHTML = items.map((f, i) => accordionItem(`faq-${i}`, `<span class="acc__title">${esc(f.q)}</span>`, `<p>${esc(f.a)}</p>`, i === 0)).join('');
 }
 
+/* ---------- Mobile action bar ---------- */
+// Phones only: appears once the hero buttons scroll away, hides again over the
+// sections that already have the same buttons, so there is never a duplicate.
+function initMobileBar() {
+  const bar = $('mbar');
+  if (!bar || !('IntersectionObserver' in window)) return;
+  const watch = [document.querySelector('.hero__ctas'), $('community'), document.querySelector('.cta-band'), document.querySelector('.footer')].filter(Boolean);
+  const seen = new Set();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+    const on = seen.size === 0;
+    bar.classList.toggle('is-on', on);
+    document.body.classList.toggle('mbar-on', on);
+  });
+  watch.forEach((el) => io.observe(el));
+}
+
 /* ---------- Boot ---------- */
 async function boot() {
   initNav();
@@ -270,9 +325,12 @@ async function boot() {
     () => renderAnnouncement(data.announcement),
     () => renderHero(data.hero, data.stats, data.batch, data.trainer),
     () => renderComparison(data.comparison),
+    () => renderAudience(data.audience),
     () => renderFeatures(data.features),
     () => renderProject(data.project),
+    () => renderCareer(data.career),
     () => renderBatch(data.batch),
+    () => renderWeek(data.week),
     () => renderCurriculum(data.curriculum),
     () => renderSample(data.sampleClass),
     () => renderTrainer(data.trainer, site.social),
@@ -288,6 +346,7 @@ async function boot() {
   reveal();
   countUp();
   initMotion();
+  initMobileBar();
   try { initNudges(data); } catch (e) { console.warn('Pop-ups failed:', e); }
 }
 

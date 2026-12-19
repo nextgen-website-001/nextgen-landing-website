@@ -91,3 +91,21 @@ test('site.showPopups is optional and must be a boolean', () => {
   c.site.showPopups = 'yes';
   assert.deepEqual(paths(validateContent(c)), ['site.showPopups: must be true or false']);
 });
+
+test('audience, career, week and batch emi/refund are optional', () => {
+  const c = seed();
+  for (const k of ['audience', 'career', 'week']) delete c[k];
+  delete c.batch.emi; delete c.batch.refundPolicy;
+  assert.deepEqual(paths(validateContent(c)), []);
+});
+
+test('new sections are validated strictly', () => {
+  const c = seed();
+  c.career.items[0].icon = 'Bad Icon!';
+  c.week.items[0].extra = 1;
+  c.audience.forYou[0].text = 'x'.repeat(301);
+  const p = paths(validateContent(c));
+  assert.ok(p.some((x) => x.startsWith('career.items[0].icon')));
+  assert.ok(p.includes('week.items[0].extra: is not an allowed field'));
+  assert.ok(p.some((x) => x.startsWith('audience.forYou[0].text')));
+});

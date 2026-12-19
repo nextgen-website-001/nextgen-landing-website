@@ -55,6 +55,7 @@
       <a href="#program">Program</a>
       <a href="#projects">Projects</a>
       <a href="#curriculum">Curriculum</a>
+      <a href="#batch">Batch &amp; fee</a>
       <a href="/videos.html">Videos</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn--primary nav__cta-mobile" data-wa="community" href="#community" target="_blank" rel="noopener">Join WhatsApp</a>
@@ -158,8 +159,29 @@
     </div>
   </section>
 
+  <!-- 5b. WHO THIS IS FOR -->
+  <section class="section" id="for-you" aria-labelledby="aud-title" data-section="audience">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow">Who this is for</p>
+        <h2 id="aud-title">Is this program right for you?</h2>
+        <p>Six months is a real commitment. Here's an honest check before you message us.</p>
+      </header>
+      <div class="fit">
+        <article class="fit__col fit__col--yes reveal">
+          <h3><span class="fit__badge"><span class="i" data-icon="circle-check"></span></span>This is for you if</h3>
+          <ul id="aud-yes"></ul>
+        </article>
+        <article class="fit__col fit__col--no reveal">
+          <h3><span class="fit__badge"><span class="i" data-icon="circle-x"></span></span>This is not for you if</h3>
+          <ul id="aud-no"></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- 6. WHY NEXTGEN (bento) -->
-  <section class="section" aria-labelledby="why-title" data-section="features">
+  <section class="section section--alt" aria-labelledby="why-title" data-section="features">
     <div class="container">
       <header class="sec-head reveal">
         <p class="eyebrow">Why NextGen</p>
@@ -195,8 +217,21 @@
     </div>
   </section>
 
+  <!-- 7b. CAREER SUPPORT -->
+  <section class="section" id="career" aria-labelledby="career-title" data-section="career">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow">Career support</p>
+        <h2 id="career-title">From course to job offer</h2>
+        <p id="career-intro"></p>
+      </header>
+      <ul class="career" id="career-list"></ul>
+      <p class="career__note reveal" id="career-note"><span class="i" data-icon="shield-check"></span><span></span></p>
+    </div>
+  </section>
+
   <!-- 8. BATCH -->
-  <section class="section" id="batch" aria-labelledby="batch-title" data-section="batch">
+  <section class="section section--alt" id="batch" aria-labelledby="batch-title" data-section="batch">
     <div class="container">
       <header class="sec-head reveal">
         <p class="eyebrow">Next batch</p>
@@ -216,12 +251,30 @@
           <ul class="facts" id="batch-facts"></ul>
         </div>
         <div class="batch__side">
+          <div class="price" id="price" hidden>
+            <span class="price__k">Course fee</span>
+            <b class="price__v" id="price-fee"></b>
+            <span class="price__emi" id="price-emi" hidden></span>
+          </div>
           <h3>What's included</h3>
           <ul class="checks" id="batch-includes"></ul>
           <a class="btn btn--primary btn--lg btn--block" data-wa="chat" href="#community" target="_blank" rel="noopener"><span class="i" data-icon="message-circle"></span>Ask about this batch on WhatsApp</a>
           <p class="batch__note">No payment on this website. We talk first, then you decide.</p>
+          <p class="refund" id="refund" hidden><span class="i" data-icon="shield-check"></span><span></span></p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 8b. A WEEK IN THE COURSE -->
+  <section class="section" id="week" aria-labelledby="week-title" data-section="week">
+    <div class="container">
+      <header class="sec-head reveal">
+        <p class="eyebrow">A week in the course</p>
+        <h2 id="week-title">How it fits around your job</h2>
+        <p>Live classes in the evening, practice at the weekend, and something real to fix every week.</p>
+      </header>
+      <ol class="week" id="week-list"></ol>
     </div>
   </section>
 
@@ -351,6 +404,10 @@
 </footer>
 
 <a class="wa-float" data-wa="chat" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><span class="i" data-icon="message-circle"></span></a>
+<div class="mbar" id="mbar">
+  <a class="btn btn--ghost" href="#batch">Batch &amp; fee</a>
+  <a class="btn btn--primary" data-wa="community" href="#community" target="_blank" rel="noopener"><span class="i" data-icon="message-circle"></span>Join WhatsApp</a>
+</div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
   <div class="lb__stage">

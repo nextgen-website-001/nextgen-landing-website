@@ -107,6 +107,16 @@ export const contentSchema = obj({
     solutions: arr(item({ text: str(MEDIUM) }), 12),
   }),
   features: arr(item({ icon: str(40, { pattern: ICON, label: 'icon name' }), title: str(SHORT), text: str(MEDIUM) }), 12),
+  'audience?': obj({
+    forYou: arr(item({ text: str(MEDIUM) }), 10),
+    notForYou: arr(item({ text: str(MEDIUM) }), 10),
+  }),
+  'career?': obj({
+    intro: str(MEDIUM),
+    note: str(MEDIUM),
+    items: arr(item({ icon: str(40, { pattern: ICON, label: 'icon name' }), title: str(SHORT), text: str(MEDIUM) }), 12),
+  }),
+  'week?': obj({ items: arr(item({ day: str(40), title: str(SHORT), text: str(MEDIUM) }), 10) }),
   project: obj({
     title: str(SHORT),
     description: str(LONG),
@@ -124,6 +134,8 @@ export const contentSchema = obj({
     mode: str(SHORT),
     seatsTotal: int(1, 10000, { nullable: true }),
     fee: str(60),
+    'emi?': str(SHORT),
+    'refundPolicy?': str(MEDIUM),
     includes: arr(str(MEDIUM), 20),
   }),
   curriculum: arr(item({

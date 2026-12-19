@@ -344,4 +344,22 @@ const nav = (p, name) => p.getByRole('navigation', { name: 'Sections' }).getByRo
   await ctx.close();
 }
 
+// ---------------------------------------------------------------- suggested text for new sections
+{
+  // Content from before these sections existed: the editor offers suggested text as unsaved changes.
+  const keep = { audience: seed.audience, career: seed.career, week: seed.week };
+  delete seed.audience; delete seed.career; delete seed.week;
+  const { p, s, ctx } = await open();
+  ok((await status(p)) === 'Unsaved changes', 'missing new sections arrive as unsaved suggested text');
+  ok(await p.getByText('New sections were filled in with suggested text').isVisible(), 'a toast explains the suggested text');
+  await nav(p, 'Audience and career').click();
+  ok((await p.locator('#section-title').textContent()) === 'Audience and career', 'section renders: Audience and career');
+  await p.locator('#btn-save').click();
+  await p.waitForFunction(() => document.querySelector('#status-text').textContent === 'Draft saved, not published');
+  ok(s.draft.career.items.length === keep.career.items.length && s.draft.week.items.length === keep.week.items.length && s.draft.audience.forYou.length > 0, 'suggested text saves and passes the API validator');
+  ok(p.errs.length === 0, `no console errors: ${JSON.stringify(p.errs)}`);
+  Object.assign(seed, keep);
+  await ctx.close();
+}
+
 await b.close();
