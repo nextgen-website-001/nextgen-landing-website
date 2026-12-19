@@ -2,10 +2,13 @@
 // Usage: BASE_URL=http://localhost:3000 node tests/e2e/public.mjs
 // Each check pins the content it needs, so it works against any deployed content.
 import { chromium } from 'playwright';
+import { starterFor } from '../../site/admin/js/starter.js';
 const B = (process.env.BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
 const b = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });
 const ok = (c, m) => { console.log(c ? 'PASS' : 'FAIL', m); if (!c) process.exitCode = 1; };
 const seed = await (await fetch(B + '/content/content.json')).json();
+// Deployed content may predate the newer sections: use the suggested text for those.
+for (const k of ['audience', 'career', 'week']) seed[k] ??= starterFor(k);
 const future = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 19) + '+05:30';
 // Baseline every page starts from: a batch in the future with a 30-seat cap and no fee.
 const base = (d) => { d.batch.startDate = future; d.batch.seatsTotal = 30; d.batch.fee = ''; d.announcement = { enabled: true, text: 'Test announcement' }; return d; };
