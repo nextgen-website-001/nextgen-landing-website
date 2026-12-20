@@ -176,13 +176,8 @@ function renderBatch(b) {
   ].filter(([, , v]) => v !== undefined && v !== null && String(v).trim() !== '');
   $('batch-facts').innerHTML = facts.map(([ic, k, v]) => `<li><span class="fi">${icon(ic)}</span><div><span class="facts__k">${esc(k)}</span><span class="facts__v">${esc(v)}</span></div></li>`).join('');
 
-  // Fee card: the price, the payment plan and the refund policy in one place.
-  const fee = String(b.fee || '').trim(), emi = String(b.emi || '').trim(), refund = String(b.refundPolicy || '').trim();
-  if (fee) {
-    $('price').hidden = false;
-    $('price-fee').textContent = fee;
-    if (emi) { $('price-emi').hidden = false; $('price-emi').textContent = emi; }
-  }
+  // The fee is never published: the card asks visitors to enquire instead.
+  const refund = String(b.refundPolicy || '').trim();
   if (refund) { $('refund').hidden = false; $('refund').lastElementChild.textContent = refund; }
 
   const inc = (b.includes || []).filter(Boolean);

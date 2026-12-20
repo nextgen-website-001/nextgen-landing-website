@@ -137,7 +137,7 @@ export const SECTIONS = [
     id: 'batch', title: 'Batch', icon: 'calendar', keys: ['batch', 'week'],
     groups: [
       {
-        title: 'Next batch', desc: 'The countdown and the "Next batch starts" badge appear only while the start date is in the future, and hide themselves after it.',
+        title: 'Next batch', desc: 'The fee is not shown on the site; the batch card says "Fee shared on enquiry" and links to WhatsApp. The countdown and the "Next batch starts" badge appear only while the start date is in the future, and hide themselves after it.',
         fields: [
           text('batch.name', 'Batch name', { max: 120, wide: true }),
           { type: 'datetime', key: 'batch.startDate', label: 'Start date and time (India time)' },
@@ -146,8 +146,6 @@ export const SECTIONS = [
           text('batch.mode', 'Mode', { max: 120 }),
           num('batch.durationWeeks', 'Duration (weeks)', { min: 1, max: 520 }),
           num('batch.seatsTotal', 'Seat cap', { min: 1, max: 10000, hint: 'Leave empty to hide. Shown as a plain fact, e.g. "Capped at 30 students".' }),
-          text('batch.fee', 'Fee', { max: 60, hint: 'Shown large in the batch card, e.g. ₹45,000. Leave empty to hide the fee.' }),
-          text('batch.emi', 'EMI or payment plan', { max: 120, wide: true, hint: 'Optional, e.g. "3 instalments of ₹15,000". Only list plans you really offer.' }),
           area('batch.refundPolicy', 'Refund policy', { rows: 2, max: 300, hint: 'Optional, e.g. "Full refund if you leave within the first 2 weeks, no questions asked."' }),
           lines('batch.includes', 'What is included', { max: 20 }),
         ],

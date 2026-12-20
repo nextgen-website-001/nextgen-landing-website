@@ -731,8 +731,8 @@ html.ann-dismissed .announce { display: none; }
    ========================================================= */
 .price { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 18px; background: var(--deep); color: var(--on-deep); }
 .price__k { font: 500 var(--fs-xs)/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--on-deep-muted); }
-.price__v { font: 800 clamp(1.9rem, 1.5rem + 1.2vw, 2.4rem)/1.1 var(--font-head); letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums; }
-.price__emi { font-size: var(--fs-sm); color: #5FE3C8; }
+.price__v { font: 800 clamp(1.5rem, 1.3rem + .8vw, 1.9rem)/1.15 var(--font-head); letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums; }
+.price__sub { font-size: var(--fs-sm); line-height: 1.5; color: var(--on-deep-muted); }
 .refund { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); padding: 14px 16px; border-radius: 14px; background: rgba(15,181,154,.08); border: 1px solid rgba(15,181,154,.25); }
 .refund .icon { width: 20px; height: 20px; color: var(--brand-strong); flex: none; margin-top: 1px; }
 
