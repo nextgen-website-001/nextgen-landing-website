@@ -773,3 +773,9 @@ html.ann-dismissed .announce { display: none; }
   .wa-float { transition: transform .25s var(--ease), opacity .25s, visibility .25s; }
 }
 @media print { .mbar { display: none; } }
+
+/* Company attribution */
+.powered { display: inline-flex; align-items: center; gap: 8px; margin-top: var(--s2); font-size: var(--fs-sm); color: var(--ink-muted); }
+.powered strong { color: var(--ink); font-weight: 600; }
+.powered .i { width: 16px; height: 16px; color: var(--brand-text); flex: none; }
+.footer__brand .footer__company { margin-top: var(--s1); color: var(--ink); }
