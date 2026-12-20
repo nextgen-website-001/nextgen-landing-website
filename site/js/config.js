@@ -7,5 +7,5 @@ export default {
   cognitoClientId: '',
   adminScope: '',        // custom OAuth scope required by the admin API
   contentUrl: '/content/content.json',
-  fallbackWhatsappUrl: 'https://wa.me/910000000000', // used if content.json cannot load
+  fallbackWhatsappUrl: 'https://wa.me/919552905242', // used if content.json cannot load
 };

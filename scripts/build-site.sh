@@ -33,7 +33,7 @@ export default {
   cognitoClientId: $(q "${COGNITO_CLIENT_ID:-}"),
   adminScope: $(q "${ADMIN_SCOPE:-}"),
   contentUrl: '/content/content.json',
-  fallbackWhatsappUrl: 'https://wa.me/910000000000',
+  fallbackWhatsappUrl: 'https://wa.me/919552905242',
 };
 CFG
 echo "Built dist/ for $SITE_URL${API_URL:+ (admin API configured)}"
