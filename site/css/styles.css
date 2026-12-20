@@ -779,3 +779,5 @@ html.ann-dismissed .announce { display: none; }
 .powered strong { color: var(--ink); font-weight: 600; }
 .powered .i { width: 16px; height: 16px; color: var(--brand-text); flex: none; }
 .footer__brand .footer__company { margin-top: var(--s1); color: var(--ink); }
+.logo__text { display: inline-block; }
+.logo__by { display: block; margin-top: 4px; font: 500 .6875rem/1.2 var(--font-body); letter-spacing: 0; color: var(--ink-muted); white-space: nowrap; }
