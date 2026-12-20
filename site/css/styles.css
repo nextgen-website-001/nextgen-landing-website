@@ -119,7 +119,7 @@ code { font-family: var(--font-mono); font-size: .88em; }
 .nav { position: sticky; top: 0; z-index: 50; height: var(--nav-h); transition: background-color .25s, border-color .25s, backdrop-filter .25s; border-bottom: 1px solid transparent; }
 .nav--scrolled, .nav--open { background: rgba(247,250,249,.82); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); border-bottom-color: var(--border); }
 .nav__in { display: flex; align-items: center; gap: var(--s3); height: 100%; }
-.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 800 1.125rem/1 var(--font-head); letter-spacing: -0.02em; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 800 1.25rem/1 var(--font-head); letter-spacing: -0.02em; }
 .logo__text span { color: var(--ink-muted); font-weight: 700; }
 .logo__mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--gradient-brand); color: #fff; font: 800 1.05rem/1 var(--font-head); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 12px -4px rgba(91,108,255,.5); }
 .logo__mark--sm { width: 26px; height: 26px; border-radius: 8px; font-size: .85rem; }
@@ -780,4 +780,4 @@ html.ann-dismissed .announce { display: none; }
 .powered .i { width: 16px; height: 16px; color: var(--brand-text); flex: none; }
 .footer__brand .footer__company { margin-top: var(--s1); color: var(--ink); }
 .logo__text { display: inline-block; }
-.logo__by { display: block; margin-top: 4px; font: 500 .6875rem/1.2 var(--font-body); letter-spacing: 0; color: var(--ink-muted); white-space: nowrap; }
+.logo__by { display: block; margin-top: 5px; font: 500 .6875rem/1.2 var(--font-body); letter-spacing: 0; color: var(--ink-muted); white-space: nowrap; }

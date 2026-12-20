@@ -16,6 +16,13 @@ grep -rl '__SITE_URL__' "$ROOT/dist" | while read -r f; do
   sed -i.bak "s|__SITE_URL__|${SITE_URL}|g" "$f" && rm -f "$f.bak"
 done
 
+# Version the stylesheet link by its content so browsers fetch a fresh copy after every change
+# (the file itself is cached for an hour).
+CSS_VER="$(cksum < "$ROOT/dist/css/styles.css" | cut -d" " -f1)"
+for f in "$ROOT"/dist/*.html; do
+  sed -i.bak "s|href=\"/css/styles.css\"|href=\"/css/styles.css?v=${CSS_VER}\"|g" "$f" && rm -f "$f.bak"
+done
+
 # Values are JSON-encoded so nothing in them can break out of the JS string.
 q() { node -e 'process.stdout.write(JSON.stringify(process.argv[1] || ""))' "${1:-}"; }
 cat > "$ROOT/dist/js/config.js" <<CFG
